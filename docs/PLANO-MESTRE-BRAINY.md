@@ -63,27 +63,29 @@ A base existente foi criada com Lovable e deve ser aproveitada. A inspeção ini
 - Estruturas para livros, lições, etapas, player, progresso, estrelas/conquistas e editor administrativo.
 - Dados demonstrativos com persistência local e exportação CSV.
 
-Ainda precisam ser verificados por execução: build, lint e testes; jornada completa do aluno; regras anti-pulo; persistência; limites e tratamento de mídias; responsividade; consistência visual.
+A validação técnica agora é executada automaticamente pelo GitHub Actions em cada pull request para `main`. As verificações de ESLint, Vitest e build de produção passaram nas entregas integradas. Também foram adicionados testes para progressão sequencial, validação de conteúdo, reprodução/pausa de vídeo e gerenciamento de membros de turma.
+
+A revisão de código cobriu a jornada do aluno, o player e suas regras de conclusão, o editor administrativo, as áreas de responsáveis e professor, os relatórios e os ajustes responsivos. A conferência visual final deve ser realizada no navegador em tablet paisagem e celular, seguindo `docs/ROTEIRO-DEMO-BRAINY.md`.
 
 ## 5. Roadmap de implementação
 
 Cada entrega será aberta em uma pull request separada. A próxima etapa só começa depois do merge da PR anterior.
 
-| PR | Entrega | Objetivo |
-|---|---|---|
-| #00 | Plano mestre e diagnóstico | Registrar escopo, princípios, diagnóstico e roadmap |
-| #01 | Verificação técnica da base | Executar build, lint e testes; corrigir bloqueadores mínimos |
-| #02 | Refinamento visual Brainy | Harmonizar cores, tipografia, espaçamentos e componentes |
-| #03 | Entrada e perfis demo | Organizar acesso e seleção dos perfis demonstrativos |
-| #04 | Jornada principal do aluno | Consolidar livros, lições, sequência e navegação |
-| #05 | Player e etapas | Validar e aprimorar os tipos de atividade e reprodução |
-| #06 | Anti-pulo e progresso | Garantir regras de conclusão e registro demonstrativo |
-| #07 | Conteúdo e editor administrativo | Aprimorar criação e edição de livros, lições e etapas |
-| #08 | Área dos responsáveis | Apresentar progresso e conquistas de forma clara |
-| #09 | Área do professor | Apresentar turma, alunos e acompanhamento individual |
-| #10 | Painel e relatórios administrativos | Consolidar visão geral e relatórios da demonstração |
-| #11 | Responsividade e tablet | Ajustar experiência em tablet paisagem, celular e desktop |
-| #12 | Roteiro de demonstração e acabamento | Preparar fluxo de apresentação e corrigir inconsistências finais |
+| PR no GitHub | Entrega | Objetivo | Situação |
+|---|---|---|---|
+| #1 | Plano mestre e diagnóstico | Registrar escopo, princípios, diagnóstico e roadmap | Integrada |
+| #2 | Verificação técnica da base | Configurar ESLint, testes e build automáticos | Integrada |
+| #3 | Refinamento visual Brainy | Harmonizar navegação, foco, movimento reduzido e componentes | Integrada |
+| #4 | Entrada e perfis demo | Organizar acesso e seleção dos perfis demonstrativos | Integrada |
+| #5 | Jornada principal do aluno | Facilitar a retomada da próxima lição e validar progressão | Integrada |
+| #6 | Player e etapas | Corrigir reprodução de vídeo e gravações interrompidas | Integrada |
+| #7 | Anti-pulo e progresso | Proteger conclusão única e pausa ao sair da atividade | Integrada |
+| #8 | Conteúdo e editor administrativo | Validar etapas e ampliar o editor de quizzes | Integrada |
+| #9 | Área dos responsáveis | Aprimorar progresso, recados e revisão em casa | Integrada |
+| #10 | Área do professor | Aprimorar acompanhamento multinível e gerenciamento de turmas | Integrada |
+| #11 | Painel e relatórios administrativos | Consolidar indicadores, visão por turma e CSV | Integrada |
+| #12 | Responsividade e tablet | Ajustar experiência em tablet paisagem, celular e desktop | Integrada |
+| #13 | Roteiro e acabamento final | Documentar apresentação e corrigir estados de navegação | Em andamento |
 
 ## 6. Critérios gerais de pronto
 
