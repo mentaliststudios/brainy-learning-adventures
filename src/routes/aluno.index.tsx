@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, BookOpen, Check, Flame, LockKeyhole, Sparkles, Star, Target, UserRound } from "lucide-react";
 import { motion } from "framer-motion";
-import { BookCover, BOOK_STYLE, ProgressRing, StatCard } from "@/components/brainy/brand";
+import { BookCover, BOOK_STYLE, StatCard } from "@/components/brainy/brand";
 import { useSession } from "@/components/brainy/session";
 import { StudentHeader, pageHead } from "@/components/brainy/shell";
 import { Button } from "@/components/ui/button";
