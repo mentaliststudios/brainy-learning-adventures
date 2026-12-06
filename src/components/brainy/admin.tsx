@@ -6,7 +6,7 @@ import {PageTitle} from './shell';
 import {Button} from '@/components/ui/button';
 import {useBrainy,uid,progressOf} from '@/lib/brainy/store';
 import * as api from '@/lib/brainy/services';
-import {bookLessons,bookPercent,currentBook} from '@/lib/brainy/progress';
+import {bookLessons,bookPercent,currentBook,dayKey} from '@/lib/brainy/progress';
 import {buildStages,THEMES} from '@/lib/brainy/content';
 import {validateStages} from '@/lib/brainy/validation';
 import {LessonPlayer} from './lesson-player';
@@ -24,4 +24,125 @@ function StudentEditor({student:st,state:s,onClose}:{student:Student|null;state:
 function ParentEditor({parent:p,state:s,onClose}:{parent:Parent|null;state:BrainyState;onClose:()=>void}){const [v,setV]=useState<Omit<Parent,'id'>>(p??{name:'',email:'',username:'',password:'brainy123',childIds:[]});return <Modal title="Responsável" onClose={onClose}><form onSubmit={e=>{e.preventDefault();api.saveParent({...v,...(p?{id:p.id}:{})});toast.success('Responsável salvo');onClose()}}>{(['name','email','username','password'] as const).map((key,i)=><Field key={key} label={['Nome','Email','Usuário','Senha demo'][i]??key}><input required className={input} value={v[key]} onChange={e=>setV({...v,[key]:e.target.value})}/></Field>)}<h3 className="mb-3 font-bold">Filhos</h3><div className="mb-5 grid gap-3 sm:grid-cols-2">{s.students.map(st=><label key={st.id} className="flex items-center gap-2"><input type="checkbox" checked={v.childIds.includes(st.id)} onChange={e=>setV({...v,childIds:e.target.checked?[...v.childIds,st.id]:v.childIds.filter(x=>x!==st.id)})}/>{st.name}</label>)}</div><Button><Save/>Salvar responsável</Button></form></Modal>}
 function ClassEditor({cls:c,state:s,onClose}:{cls:SchoolClass|null;state:BrainyState;onClose:()=>void}){const [v,setV]=useState<Omit<SchoolClass,'id'>>(c??{name:'',teacherId:s.teachers[0]?.id??'',period:'Manhã'});const [ids,setIds]=useState(s.students.filter(st=>st.classId===c?.id).map(st=>st.id));return <Modal title="Gerenciar turma" onClose={onClose}><form onSubmit={e=>{e.preventDefault();api.saveClass({...v,...(c?{id:c.id}:{})},ids);toast.success('Turma salva');onClose()}}><Field label="Nome"><input required className={input} value={v.name} onChange={e=>setV({...v,name:e.target.value})}/></Field><Field label="Professor"><select className={input} value={v.teacherId} onChange={e=>setV({...v,teacherId:e.target.value})}>{s.teachers.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></Field><Field label="Período"><select className={input} value={v.period} onChange={e=>setV({...v,period:e.target.value})}><option>Manhã</option><option>Tarde</option></select></Field><h3 className="mb-3 font-bold">Alunos</h3><div className="mb-5 grid gap-3 sm:grid-cols-2">{s.students.map(st=><label key={st.id} className="flex items-center gap-2"><input type="checkbox" checked={ids.includes(st.id)} onChange={e=>setIds(e.target.checked?[...ids,st.id]:ids.filter(x=>x!==st.id))}/>{st.name}</label>)}</div><Button><Save/>Salvar turma</Button></form></Modal>}
 function TeacherEditor({teacher:t,onClose}:{teacher:Teacher|null;onClose:()=>void}){const [v,setV]=useState<Omit<Teacher,'id'>>(t??{name:'',username:'',password:'brainy123',avatar:'👩‍🏫'});return <Modal title="Professor" onClose={onClose}><form onSubmit={e=>{e.preventDefault();api.saveTeacher({...v,...(t?{id:t.id}:{})});toast.success('Professor salvo');onClose()}}>{(['name','username','password','avatar'] as const).map((key,i)=><Field key={key} label={['Nome','Usuário','Senha demo','Avatar'][i]??key}><input required className={input} value={v[key]} onChange={e=>setV({...v,[key]:e.target.value})}/></Field>)}<Button><Save/>Salvar professor</Button></form></Modal>}
-function Reports({state:s}:{state:BrainyState}){const active=s.students.filter(x=>x.active);const completed=Object.values(s.progress).reduce((n,p)=>n+Object.keys(p.completed).length,0);const avg=Math.round(active.reduce((n,st)=>{const b=currentBook(s.books,s.lessons,st.startBookId,progressOf(s,st.id));return n+(b?bookPercent(s.lessons,b.id,progressOf(s,st.id)):0)},0)/Math.max(1,active.length));const recent=active.filter(st=>Object.keys(progressOf(s,st.id).activity).some(d=>Date.now()-new Date(d).getTime()<7*86400000)).length;const download=()=>{const rows=[['Aluno','Turma','Livro','Lições','Progresso'],...active.map(st=>{const p=progressOf(s,st.id);const b=currentBook(s.books,s.lessons,st.startBookId,p);return [st.name,s.classes.find(c=>c.id===st.classId)?.name??'',b?.title??'',String(Object.keys(p.completed).length),`${b?bookPercent(s.lessons,b.id,p):0}%`]})];const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='brainy-relatorio.csv';a.click();URL.revokeObjectURL(url)};return <><div className="flex flex-wrap justify-between gap-3"><PageTitle title="Relatórios" subtitle="Uma visão clara de cada avanço."/><Button onClick={download}><Download/>Exportar CSV</Button></div><div className="grid grid-cols-2 gap-4 xl:grid-cols-4"><StatCard icon="🧒" value={active.length} label="Alunos ativos"/><StatCard icon="📖" value={completed} label="Lições concluídas"/><StatCard icon="🌱" value={`${avg}%`} label="Progresso médio"/><StatCard icon="🔥" value={`${Math.round(recent/Math.max(1,active.length)*100)}%`} label="Ativos nos últimos 7 dias"/></div><section className="mt-8"><h2 className="mb-5 font-display text-2xl font-bold">Alunos por livro inicial</h2>{s.books.map(b=>{const count=active.filter(st=>st.startBookId===b.id).length;return <div key={b.id} className="mb-5"><div className="mb-2 flex justify-between font-bold"><span>{b.title}</span><span>{count} alunos</span></div><div className="h-8 overflow-hidden rounded-xl bg-muted"><div className={`h-full rounded-xl ${BOOK_STYLE[b.color].bg}`} style={{width:`${count/Math.max(1,active.length)*100}%`}}/></div></div>})}</section></>}
+function Reports({state:s}:{state:BrainyState}){
+  const active=s.students.filter(student=>student.active);
+  const today=dayKey(new Date());
+  const weekStart=new Date();
+  weekStart.setDate(weekStart.getDate()-6);
+  const weekStartKey=dayKey(weekStart);
+  const rows=active.map(student=>{
+    const progress=progressOf(s,student.id);
+    const book=currentBook(s.books,s.lessons,student.startBookId,progress);
+    const lastActivity=Object.keys(progress.activity).filter(date=>date<=today).sort().at(-1)??'';
+    return {
+      student,
+      progress,
+      book,
+      percent:book?bookPercent(s.lessons,book.id,progress):0,
+      completed:Object.keys(progress.completed).length,
+      lastActivity,
+      recentlyActive:!!lastActivity&&lastActivity>=weekStartKey,
+    };
+  });
+  const completed=rows.reduce((total,row)=>total+row.completed,0);
+  const average=Math.round(rows.reduce((total,row)=>total+row.percent,0)/Math.max(1,rows.length));
+  const recent=rows.filter(row=>row.recentlyActive).length;
+  const download=()=>{
+    const data=[['Aluno','Turma','Livro atual','Lições concluídas','Progresso do livro','Última atividade'],...rows.map(row=>[
+      row.student.name,
+      s.classes.find(schoolClass=>schoolClass.id===row.student.classId)?.name??'',
+      row.book?.title??'',
+      String(row.completed),
+      `${row.percent}%`,
+      row.lastActivity?new Date(`${row.lastActivity}T12:00:00`).toLocaleDateString('pt-BR'):'Sem atividade',
+    ])];
+    const csv='\uFEFF'+data.map(line=>line.map(value=>'"'+value.replaceAll('"','""')+'"').join(';')).join('\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='brainy-relatorio.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  return <>
+    <div className="flex flex-wrap justify-between gap-3">
+      <PageTitle title="Relatórios" subtitle="Uma visão clara do progresso individual e das turmas."/>
+      <Button onClick={download}><Download/>Exportar CSV</Button>
+    </div>
+    <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <StatCard icon="🧒" value={active.length} label="Alunos ativos"/>
+      <StatCard icon="📖" value={completed} label="Lições concluídas"/>
+      <StatCard icon="🌱" value={`${average}%`} label="Progresso médio do livro atual"/>
+      <StatCard icon="🔥" value={`${Math.round(recent/Math.max(1,active.length)*100)}%`} label="Ativos nos últimos 7 dias"/>
+    </div>
+    <section className="mt-8">
+      <h2 className="mb-5 font-display text-2xl font-bold">Progresso por turma</h2>
+      <div className="grid gap-4 md:grid-cols-2">
+        {s.classes.map(schoolClass=>{
+          const members=rows.filter(row=>row.student.classId===schoolClass.id);
+          const classAverage=Math.round(members.reduce((total,row)=>total+row.percent,0)/Math.max(1,members.length));
+          return <article key={schoolClass.id} className="rounded-2xl border bg-card p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="font-display text-xl font-bold">{schoolClass.name}</h3>
+                <p className="text-sm text-muted-foreground">{s.teachers.find(teacher=>teacher.id===schoolClass.teacherId)?.name??'Sem professor vinculado'} · {schoolClass.period}</p>
+              </div>
+              <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold">{members.length} alunos</span>
+            </div>
+            <div className="mt-5 flex items-center justify-between text-sm font-bold">
+              <span>Progresso médio dos livros atuais</span>
+              <span>{members.length?classAverage:0}%</span>
+            </div>
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-primary transition-all" style={{width:`${members.length?classAverage:0}%`}}/>
+            </div>
+          </article>;
+        })}
+      </div>
+    </section>
+    <section className="mt-8">
+      <h2 className="mb-5 font-display text-2xl font-bold">Acompanhamento individual</h2>
+      <div className="overflow-x-auto rounded-2xl border bg-card">
+        <table className="w-full min-w-[760px] text-left text-sm">
+          <thead className="bg-muted">
+            <tr>
+              {['Aluno','Turma','Livro atual','Lições','Progresso','Última atividade'].map(label=><th key={label} className="p-4">{label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {[...rows].sort((a,b)=>a.student.name.localeCompare(b.student.name,'pt-BR')).map(row=><tr key={row.student.id} className="border-t">
+              <td className="whitespace-nowrap p-4 font-bold">{row.student.avatar} {row.student.name}</td>
+              <td className="p-4">{s.classes.find(schoolClass=>schoolClass.id===row.student.classId)?.name??'Sem turma'}</td>
+              <td className="p-4">{row.book?.title??'Sem livro ativo'}</td>
+              <td className="p-4 tabular-nums">{row.completed}</td>
+              <td className="p-4">
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-20 overflow-hidden rounded-full bg-muted">
+                    <div className={`h-full rounded-full ${row.book?BOOK_STYLE[row.book.color].bg:'bg-muted-foreground'}`} style={{width:`${row.percent}%`}}/>
+                  </div>
+                  <span className="tabular-nums">{row.percent}%</span>
+                </div>
+              </td>
+              <td className="whitespace-nowrap p-4">{row.lastActivity?new Date(`${row.lastActivity}T12:00:00`).toLocaleDateString('pt-BR'):'Sem atividade'}</td>
+            </tr>)}
+            {rows.length===0&&<tr><td colSpan={6} className="p-6 text-center text-muted-foreground">Nenhum aluno ativo para exibir.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section className="mt-8">
+      <h2 className="mb-5 font-display text-2xl font-bold">Alunos por livro inicial</h2>
+      {s.books.map(book=>{
+        const count=active.filter(student=>student.startBookId===book.id).length;
+        return <div key={book.id} className="mb-5">
+          <div className="mb-2 flex justify-between gap-3 font-bold"><span>{book.title}</span><span>{count} alunos</span></div>
+          <div className="h-8 overflow-hidden rounded-xl bg-muted">
+            <div className={`h-full rounded-xl ${BOOK_STYLE[book.color].bg}`} style={{width:`${count/Math.max(1,active.length)*100}%`}}/>
+          </div>
+        </div>;
+      })}
+    </section>
+  </>;
+}
