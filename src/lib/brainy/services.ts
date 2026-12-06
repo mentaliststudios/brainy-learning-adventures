@@ -119,8 +119,16 @@ export function saveParent(p: Omit<Parent, "id"> & { id?: string }) {
 export function saveClass(c: Omit<SchoolClass, "id"> & { id?: string }, studentIds: string[]) {
   setState((s) => {
     const id = c.id ?? uid("c");
-    const classes = c.id ? s.classes.map((x) => (x.id === c.id ? { ...x, ...c, id } : x)) : [...s.classes, { ...c, id }];
-    return { ...s, classes, students: s.students.map((st) => (studentIds.includes(st.id) ? { ...st, classId: id } : st)) };
+    const classes = c.id
+      ? s.classes.map((x) => (x.id === c.id ? { ...x, ...c, id } : x))
+      : [...s.classes, { ...c, id }];
+    const selectedStudents = new Set(studentIds);
+    const students = s.students.map((student) => {
+      if (selectedStudents.has(student.id)) return { ...student, classId: id };
+      if (student.classId === id) return { ...student, classId: "" };
+      return student;
+    });
+    return { ...s, classes, students };
   });
 }
 export function saveTeacher(t: Omit<Teacher, "id"> & { id?: string }) {
