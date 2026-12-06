@@ -6,7 +6,7 @@ import { Logo } from "./brand";
 
 export function StudentHeader() {
   return (
-    <header className="student-header sticky top-0 z-40 border-b bg-card/90 backdrop-blur-xl">
+    <header className="student-header brainy-role-header sticky top-0 z-40 border-b bg-card/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
         <Link to="/aluno" aria-label="Brainy — início do aluno" className="transition-transform duration-200 hover:scale-[1.02]">
           <Logo size="sm" />
@@ -37,7 +37,7 @@ export function StudentHeader() {
 
 export function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div className="mb-7">
+    <div className="mb-7 brainy-page-title">
       <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">{title}</h1>
       {subtitle && <p className="mt-2 max-w-2xl text-muted-foreground">{subtitle}</p>}
     </div>

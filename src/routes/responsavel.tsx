@@ -52,7 +52,7 @@ function Parent() {
 
   return (
     <>
-      <header className="border-b bg-card px-4 py-3 sm:px-5 sm:py-4">
+      <header className="brainy-role-header sticky top-0 z-30 border-b bg-card/95 px-4 py-3 backdrop-blur-xl sm:px-5 sm:py-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <Logo />
           <div className="flex items-center gap-2 sm:gap-4">
@@ -67,7 +67,7 @@ function Parent() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-7 pb-24 sm:px-5 sm:py-8">
+      <main className="brainy-panel-enter mx-auto max-w-6xl px-4 py-7 pb-24 sm:px-5 sm:py-8">
         <PageTitle
           title={`Olá, ${parent?.name.split(" ")[0] ?? "família"}! 👋`}
           subtitle="Cada descoberta merece ser celebrada."

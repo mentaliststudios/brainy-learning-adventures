@@ -310,3 +310,24 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
   .login-panel .login-input { height: 2.75rem; }
   .login-panel .login-submit { height: 2.9rem; }
 }
+
+/* Final product-wide refinement */
+:root { --shadow-soft: 0 14px 36px -24px oklch(0.28 0.04 265 / 0.24); }
+html { color-scheme: light; }
+body { min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-radius: .8rem; transition: border-color 160ms ease, box-shadow 160ms ease; }
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 14%, transparent); outline: none; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+::placeholder { color: color-mix(in oklab, var(--muted-foreground) 72%, transparent); }
+table { border-collapse: separate; border-spacing: 0; }
+th { color: var(--muted-foreground); font-size: .72rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+td, th { vertical-align: middle; }
+a { text-underline-offset: .2em; }
+:focus-visible { scroll-margin-block: 6rem; }
+.brainy-admin-sidebar { background: color-mix(in oklab, var(--card) 94%, var(--muted)); }
+.brainy-admin-sidebar nav button { min-height: 2.85rem; border-radius: .85rem; font-weight: 750; }
+.brainy-role-header { background: color-mix(in oklab, var(--card) 94%, var(--background)); box-shadow: 0 1px 0 rgb(20 30 50 / 4%); }
+.brainy-panel-enter { animation: brainy-page-in 360ms cubic-bezier(.22,1,.36,1) both; }
+@media (max-width: 640px) { .brainy-role-header { padding-inline: .9rem; } }
+@media (prefers-reduced-motion: reduce) { .brainy-panel-enter { animation: none; } }
