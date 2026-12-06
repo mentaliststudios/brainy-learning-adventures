@@ -1,10 +1,14 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createSeed } from "@/lib/brainy/seed";
 import { saveClass } from "@/lib/brainy/services";
 import { getState, setState } from "@/lib/brainy/store";
 
 describe("class membership", () => {
   beforeEach(() => {
+    setState(() => createSeed());
+  });
+
+  afterEach(() => {
     setState(() => createSeed());
   });
 
