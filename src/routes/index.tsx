@@ -48,14 +48,14 @@ function Index() {
   }
 
   return (
-    <main className="platform-login min-h-screen px-4 py-8 sm:px-6 sm:py-12">
-      <div className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-[480px] flex-col items-center justify-center">
-        <header className="mb-8 flex flex-col items-center">
+    <main className="platform-login login-landscape min-h-screen px-4 py-8 sm:px-6 sm:py-12">
+      <div className="login-layout mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-[480px] flex-col items-center justify-center">
+        <header className="login-brand mb-8 flex flex-col items-center">
           <Logo size="login" />
           <div className="mt-5 h-px w-16 bg-[#E8A09A]" />
         </header>
 
-        <section aria-label="Acesso à plataforma Brainy" className="login-card w-full rounded-[2rem] border border-white/80 bg-white/95 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-8">
+        <section aria-label="Acesso à plataforma Brainy" className="login-panel login-card w-full rounded-[2rem] border border-white/80 bg-white/95 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-8">
           {role === null ? (
             <>
               <div className="mb-6 text-center">
@@ -63,7 +63,7 @@ function Index() {
                 <p className="mt-2 text-sm text-slate-500">Selecione seu perfil para continuar.</p>
               </div>
 
-              <div className="grid gap-3">
+              <div className="login-role-grid grid gap-3">
                 <Button
                   variant="outline"
                   onClick={() => chooseRole("student")}
@@ -99,12 +99,12 @@ function Index() {
                 </Button>
               </div>
 
-              <div className="my-6 flex items-center gap-3">
+              <div className="login-team-divider my-6 flex items-center gap-3">
                 <span className="h-px flex-1 bg-slate-200" />
                 <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Acesso da equipe</span>
                 <span className="h-px flex-1 bg-slate-200" />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="login-team-grid grid grid-cols-2 gap-3">
                 <Button variant="outline" onClick={() => chooseRole("teacher")} className="h-12 rounded-xl border-slate-200 bg-slate-50 font-bold text-slate-700 hover:bg-white">
                   Professor
                 </Button>
@@ -184,7 +184,7 @@ function Index() {
           )}
         </section>
 
-        <footer className="mt-6 text-center text-xs font-medium text-slate-400">
+        <footer className="login-footer mt-6 text-center text-xs font-medium text-slate-400">
           Brainy · Plataforma de aprendizagem
         </footer>
       </div>

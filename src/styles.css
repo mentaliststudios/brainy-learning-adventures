@@ -228,3 +228,85 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
 .platform-login-input { box-shadow: 0 1px 2px rgb(15 23 42 / 3%); }
 .platform-login-input:focus { box-shadow: 0 0 0 4px rgb(216 121 114 / 10%); }
 @media (max-width: 380px) { .platform-login { padding-left: 1rem; padding-right: 1rem; } }
+
+
+/* Landscape login: compact, device-first layout inspired by the supplied tablet reference.
+   The existing role selection and credential form remain unchanged. */
+@media (orientation: landscape) and (max-height: 820px) {
+  .login-landscape {
+    min-height: 100svh;
+    padding: clamp(0.75rem, 2.5vh, 1.5rem) clamp(1rem, 4vw, 3rem);
+    background: #f7f8fa;
+  }
+  .login-layout {
+    min-height: calc(100svh - clamp(1.5rem, 5vh, 3rem));
+    max-width: 680px;
+    justify-content: flex-start;
+  }
+  .login-brand {
+    margin-bottom: clamp(0.65rem, 2vh, 1.15rem);
+  }
+  .login-brand > span {
+    width: clamp(10.5rem, 22vw, 15rem);
+  }
+  .login-brand > div {
+    display: none;
+  }
+  .login-panel {
+    width: min(100%, 680px);
+    padding: clamp(0.85rem, 2.2vh, 1.35rem);
+    border-radius: 1.35rem;
+    box-shadow: 0 12px 36px -28px rgb(25 39 62 / 25%), 0 1px 5px rgb(25 39 62 / 5%);
+  }
+  .login-panel h1 {
+    font-size: clamp(1.2rem, 2.8vh, 1.65rem);
+    line-height: 1.2;
+  }
+  .login-panel p {
+    line-height: 1.35;
+  }
+  .login-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .login-role-button {
+    min-height: 4.35rem;
+    padding: 0.65rem 0.85rem;
+  }
+  .login-role-button > span > span:first-child {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.85rem;
+  }
+  .login-role-button svg {
+    max-width: 1.55rem;
+    max-height: 1.55rem;
+  }
+  .login-role-button .font-display {
+    font-size: 0.98rem;
+  }
+  .login-team-divider {
+    margin-block: 0.85rem;
+  }
+  .login-team-grid button {
+    height: 2.65rem;
+  }
+  .login-footer {
+    margin-top: 0.65rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .login-landscape { padding-block: 0.5rem; }
+  .login-layout { min-height: auto; }
+  .login-brand { margin-bottom: 0.5rem; }
+  .login-brand > span { width: 9.5rem; }
+  .login-panel { padding: 0.75rem 1rem; }
+  .login-panel .mb-6 { margin-bottom: 0.65rem; }
+  .login-panel .my-6 { margin-block: 0.55rem; }
+  .login-panel .mt-5 { margin-top: 0.6rem; }
+  .login-footer { display: none; }
+  .login-panel .login-input { height: 2.75rem; }
+  .login-panel .login-submit { height: 2.9rem; }
+}
