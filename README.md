@@ -58,7 +58,7 @@ Comandos disponíveis:
 | `bun run build` | Gera a build de produção |
 | `bun run preview` | Visualiza localmente a build |
 
-O GitHub Actions executa lint, testes e build em cada pull request para `main).
+O GitHub Actions executa lint, testes e build em cada pull request para `main`.
 
 ## Organização do código
 
