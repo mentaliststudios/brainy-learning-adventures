@@ -136,7 +136,15 @@ export function SpeakingStage({ stage, paused, review, onDone, onPlay, onRecordi
   const [url, setUrl] = useState<string | null>(null);
   const [noMic, setNoMic] = useState(false);
   const completeRecording = useRef(false);
+  const mounted = useRef(true);
   const heard = model.state === "ended" || model.plays > 1;
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   useEffect(() => { if (model.plays) onPlay(); }, [model.plays, onPlay]);
   useEffect(() => { if (review) onDone(); }, [review, onDone]);
@@ -170,6 +178,7 @@ export function SpeakingStage({ stage, paused, review, onDone, onPlay, onRecordi
       recorder.ondataavailable = (event) => chunks.push(event.data);
       recorder.onstop = () => {
         stream.getTracks().forEach((track) => track.stop());
+        if (!mounted.current) return;
         setRec(null);
 
         if (!completeRecording.current) return;
@@ -181,7 +190,7 @@ export function SpeakingStage({ stage, paused, review, onDone, onPlay, onRecordi
 
         const reader = new FileReader();
         reader.onload = () => {
-          if (typeof reader.result === "string") onRecording?.(reader.result);
+          if (mounted.current && typeof reader.result === "string") onRecording?.(reader.result);
         };
         reader.readAsDataURL(blob);
         onDone();
