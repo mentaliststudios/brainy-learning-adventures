@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff, GraduationCap, UsersRound, BriefcaseBusiness, ShieldCheck } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, GraduationCap, UsersRound, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brainy/brand";
 import { HOME } from "@/components/brainy/session";
 import { pageHead } from "@/components/brainy/shell";
@@ -14,17 +14,10 @@ export const Route = createFileRoute("/")({
 });
 
 const ROLE_LABELS: Record<Role, string> = {
-  student: "Aluno",
-  parent: "Responsável",
-  teacher: "Professor",
-  admin: "Administrador",
-};
-
-const ROLE_ICONS = {
-  student: GraduationCap,
-  parent: UsersRound,
-  teacher: BriefcaseBusiness,
-  admin: ShieldCheck,
+  student: "aluno",
+  parent: "responsável",
+  teacher: "professor",
+  admin: "administrador",
 };
 
 function Index() {
@@ -35,7 +28,7 @@ function Index() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  function chooseRole(nextRole: Role) {
+  function chooseRole(nextRole: Role | null) {
     setRole(nextRole);
     setUsername("");
     setPassword("");
@@ -51,7 +44,7 @@ function Index() {
       void navigate({ to: HOME[role] });
       return;
     }
-    setError("Usuário ou senha incorretos. Verifique os dados e tente novamente.");
+    setError("Usuário ou senha incorretos. Confira seus dados e tente novamente.");
   }
 
   return (
@@ -62,43 +55,76 @@ function Index() {
           <div className="mt-5 h-px w-16 bg-[#E8A09A]" />
         </header>
 
-        <section aria-label="Acesso à plataforma Brainy" className="w-full rounded-[24px] border border-slate-200/80 bg-white p-5 shadow-[0_24px_70px_-38px_rgba(30,41,59,0.32)] sm:p-8">
-          <div className="mb-7 text-center">
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-800 sm:text-[28px]">Acesso à plataforma</h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500">
-              {role ? "Informe suas credenciais para continuar." : "Selecione seu perfil para entrar."}
-            </p>
-          </div>
-
+        <section aria-label="Acesso à plataforma Brainy" className="login-card w-full rounded-[2rem] border border-white/80 bg-white/95 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-8">
           {role === null ? (
-            <div className="grid grid-cols-2 gap-3">
-              {(Object.keys(ROLE_LABELS) as Role[]).map((item) => {
-                const Icon = ROLE_ICONS[item];
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => chooseRole(item)}
-                    className="group flex min-h-[112px] flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-4 text-slate-700 transition hover:border-[#E58B83] hover:bg-[#FFF9F7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E58B83]/15"
-                  >
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#FFF0ED] text-[#C85E5A] transition group-hover:bg-[#FBE1DC]">
-                      <Icon className="h-5 w-5" strokeWidth={1.8} />
+            <>
+              <div className="mb-6 text-center">
+                <h1 className="font-display text-2xl font-extrabold text-slate-800 sm:text-3xl">Acesso à plataforma</h1>
+                <p className="mt-2 text-sm text-slate-500">Selecione seu perfil para continuar.</p>
+              </div>
+
+              <div className="grid gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => chooseRole("student")}
+                  className="login-role-button h-auto min-h-[88px] justify-between rounded-2xl border-slate-200 bg-white px-4 py-4 text-slate-800 shadow-sm hover:border-[#E98A82] hover:bg-[#FFF8F6] sm:px-5"
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#E8F6F4] text-[#2F9188]">
+                      <GraduationCap className="h-8 w-8" strokeWidth={1.8} />
                     </span>
-                    <span className="text-sm font-bold">{ROLE_LABELS[item]}</span>
-                  </button>
-                );
-              })}
-            </div>
+                    <span className="text-left">
+                      <span className="block font-display text-lg font-extrabold">Sou aluno</span>
+                      <span className="mt-0.5 block text-xs font-semibold text-slate-500">Acesso do estudante</span>
+                    </span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 text-[#D96562]" />
+                </Button>
+
+                <Button
+                  variant="outline"
+                  onClick={() => chooseRole("parent")}
+                  className="login-role-button h-auto min-h-[88px] justify-between rounded-2xl border-slate-200 bg-white px-4 py-4 text-slate-800 shadow-sm hover:border-[#E6B85C] hover:bg-[#FFFCF4] sm:px-5"
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#FFF5DF] text-[#B88425]">
+                      <UsersRound className="h-7 w-7" strokeWidth={1.8} />
+                    </span>
+                    <span className="text-left">
+                      <span className="block font-display text-lg font-extrabold">Sou responsável</span>
+                      <span className="mt-0.5 block text-xs font-semibold text-slate-500">Acompanhamento do aluno</span>
+                    </span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 text-[#D96562]" />
+                </Button>
+              </div>
+
+              <div className="my-6 flex items-center gap-3">
+                <span className="h-px flex-1 bg-slate-200" />
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Acesso da equipe</span>
+                <span className="h-px flex-1 bg-slate-200" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <Button variant="outline" onClick={() => chooseRole("teacher")} className="h-12 rounded-xl border-slate-200 bg-slate-50 font-bold text-slate-700 hover:bg-white">
+                  Professor
+                </Button>
+                <Button variant="outline" onClick={() => chooseRole("admin")} className="h-12 rounded-xl border-slate-200 bg-slate-50 font-bold text-slate-700 hover:bg-white">
+                  Administrador
+                </Button>
+              </div>
+              <p className="mt-5 text-center text-xs leading-relaxed text-slate-400">
+                <ShieldCheck className="mr-1 inline h-3.5 w-3.5" /> Acesso com usuário e senha.
+              </p>
+            </>
           ) : (
             <>
-              <div className="mb-6 flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Perfil selecionado</p>
-                  <p className="mt-0.5 text-sm font-extrabold text-slate-700">{ROLE_LABELS[role]}</p>
-                </div>
-                <button type="button" onClick={() => setRole(null)} className="text-xs font-bold text-[#B85C58] transition hover:text-[#923D3A]">
-                  Alterar perfil
-                </button>
+              <Button variant="ghost" onClick={() => chooseRole(null)} className="-ml-2 mb-3 h-9 rounded-lg px-3 text-slate-500 hover:bg-slate-100">
+                ← Voltar aos perfis
+              </Button>
+              <div className="mb-6">
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D96562]">Acesso Brainy</p>
+                <h1 className="mt-1 font-display text-3xl font-extrabold text-slate-800">Olá, {ROLE_LABELS[role]}!</h1>
+                <p className="mt-2 text-sm text-slate-500">Digite seu usuário e sua senha para continuar.</p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -107,7 +133,7 @@ function Index() {
                   <input
                     id="username"
                     name="username"
-                    className="platform-login-input mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#D87972] focus:ring-4 focus:ring-[#D87972]/10"
+                    className="login-input mt-2 h-14 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-base text-slate-800 outline-none transition focus:border-[#E27A73] focus:bg-white focus:ring-4 focus:ring-[#E27A73]/10"
                     value={username}
                     onChange={(event) => setUsername(event.target.value)}
                     required
@@ -123,25 +149,37 @@ function Index() {
                     <input
                       id="password"
                       name="password"
-                      className="platform-login-input h-12 w-full rounded-xl border border-slate-200 bg-white px-4 pr-12 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#D87972] focus:ring-4 focus:ring-[#D87972]/10"
+                      className="login-input h-14 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-14 text-base text-slate-800 outline-none transition focus:border-[#E27A73] focus:bg-white focus:ring-4 focus:ring-[#E27A73]/10"
                       type={visible ? "text" : "password"}
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
                       required
                       autoComplete="current-password"
                     />
-                    <button type="button" onClick={() => setVisible((current) => !current)} aria-label={visible ? "Ocultar senha" : "Mostrar senha"} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-slate-400 transition hover:text-slate-700">
-                      {visible ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                    </button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="absolute right-1 top-1 h-12 w-12 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                      aria-label={visible ? "Ocultar senha" : "Mostrar senha"}
+                      aria-pressed={visible}
+                      onClick={() => setVisible((current) => !current)}
+                    >
+                      {visible ? <EyeOff /> : <Eye />}
+                    </Button>
                   </div>
                 </div>
 
-                {error && <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">{error}</p>}
+                {error && (
+                  <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert" aria-live="polite">
+                    {error}
+                  </p>
+                )}
 
-                <Button className="mt-2 h-12 w-full rounded-xl bg-[#D96F69] text-sm font-extrabold text-white shadow-sm transition hover:bg-[#C85E59]" type="submit">
-                  Entrar <ArrowRight className="ml-1 h-4 w-4" />
+                <Button className="login-submit h-14 w-full rounded-xl bg-[#E36E69] text-base font-extrabold text-white shadow-lg shadow-rose-900/15 hover:bg-[#D65E5A]" size="lg" type="submit">
+                  Entrar na Brainy <ArrowRight className="ml-1 h-5 w-5" />
                 </Button>
               </form>
+              <p className="mt-5 text-center text-xs text-slate-400">Seus dados de acesso são fornecidos pela equipe da escola.</p>
             </>
           )}
         </section>
