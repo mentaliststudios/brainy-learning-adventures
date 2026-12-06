@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 180" fill="none">
+<defs><linearGradient id="brain" x1="20" y1="12" x2="155" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#FFA08F"/><stop offset="1" stop-color="#E65E5D"/></linearGradient></defs>
+<path d="M82 149c-23 7-49-5-53-28-20-11-25-35-13-52-8-19 2-41 22-47 8-20 31-28 49-17 17-14 41-11 53 5 22-2 39 16 36 37 14 17 10 40-6 52-1 23-22 38-44 32-12 15-32 20-44 18Z" fill="url(#brain)"/>
+<path d="M31 79c-4 16 5 30 20 34m3-84c-4 15 5 27 19 30 14 3 26-5 30-17m-29 32c13 13 30 18 47 14m-6-33c-5 11-1 22 9 28m-1-44c12 1 20 8 24 18m-1 39c-11 10-25 15-41 14m-23 4c12 7 25 6 35-1m25-64c16 0 29 8 37 21" stroke="#B94145" stroke-width="5" stroke-linecap="round"/>
+<path d="M91 143c-1 12 3 22 11 29 7 6 17 5 22-2 4-6 4-14 1-22" fill="#A92D35"/>
+<g font-family="Baloo 2, Nunito, Arial, sans-serif" font-size="86" font-weight="900" letter-spacing="1">
+<text x="190" y="119" fill="#25A86A">B</text><text x="250" y="119" fill="#D83E9D">R</text><text x="313" y="119" fill="#713AA7">A</text><text x="376" y="119" fill="#E99A28">I</text><text x="414" y="119" fill="#2387C8">N</text><text x="484" y="119" fill="#E33D42">Y</text>
+</g>
+</svg>
