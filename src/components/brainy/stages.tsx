@@ -235,6 +235,14 @@ export function VideoStage({ stage, paused, review, onDone, onPlay }: StageProps
   const maxT = useRef(0);
   const [vState, setVState] = useState<PlayState>("idle");
   const story = usePlayer(stage.text ?? "", undefined, onDone);
+
+  useEffect(() => {
+    const video = ref.current;
+    return () => {
+      video?.pause();
+    };
+  }, []);
+
   useEffect(() => { if (review) onDone(); }, [review, onDone]);
   useEffect(() => { if (story.plays) onPlay(); }, [story.plays, onPlay]);
   useEffect(() => {
