@@ -2,20 +2,17 @@ import { cn } from "@/lib/utils";
 import type { Book, BookColor } from "@/lib/brainy/types";
 import { BookOpen, Lock } from "lucide-react";
 
-const LETTERS: [string, string][] = [["B", "text-leaf"], ["R", "text-berry"], ["A", "text-grape"], ["I", "text-sunny"], ["N", "text-sky"], ["Y", "text-destructive"]];
-
 export function Wordmark({ className }: { className?: string }) {
-  return <span className={cn("font-display font-extrabold tracking-wide", className)} aria-label="Brainy">{LETTERS.map(([letter, color]) => <span key={letter} className={color} aria-hidden="true">{letter}</span>)}</span>;
+  return <img src="/brainy-logo.svg" alt="Brainy" className={cn("h-auto w-full object-contain", className)} />;
 }
 
 export function BrainMark({ className }: { className?: string }) {
   return <span className={cn("inline-block shrink-0", className)}><img src="/brainy-mark.svg" alt="" className="h-full w-full object-contain" /></span>;
 }
 
-export function Logo({ className, size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
-  const mark = size === "lg" ? "h-28 w-28" : size === "md" ? "h-12 w-12" : "h-9 w-9";
-  const text = size === "lg" ? "text-6xl" : size === "md" ? "text-3xl" : "text-2xl";
-  return <span className={cn("inline-flex items-center gap-2", size === "lg" && "flex-col gap-3", className)}><BrainMark className={mark} /><Wordmark className={text} /></span>;
+export function Logo({ className, size = "md" }: { className?: string; size?: "sm" | "md" | "lg" | "login" }) {
+  const width = size === "login" ? "w-64 sm:w-72" : size === "lg" ? "w-56" : size === "md" ? "w-40" : "w-28";
+  return <span className={cn("inline-flex items-center justify-center", width, className)}><Wordmark /></span>;
 }
 
 export const BOOK_STYLE: Record<BookColor, { bg: string; soft: string; text: string; stroke: string; grad: string; border: string }> = {
