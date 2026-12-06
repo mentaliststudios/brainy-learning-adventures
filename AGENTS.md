@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Demo architecture
+- Keep demo reads in the client-mounted Brainy store and writes in services; this isolates local persistence for a future backend replacement.
+- Use file routes for each role and student book/player/progress screen; client guards are presentation-only and do not constitute real security.

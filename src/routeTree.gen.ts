@@ -10,33 +10,135 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AlunoRouteImport } from './routes/aluno'
+import { Route as ProfessorRouteImport } from './routes/professor'
+import { Route as ResponsavelRouteImport } from './routes/responsavel'
+import { Route as AlunoIndexRouteImport } from './routes/aluno.index'
+import { Route as AlunoProgressoRouteImport } from './routes/aluno.progresso'
+import { Route as AlunoLicaoLessonIdRouteImport } from './routes/aluno.licao.$lessonId'
+import { Route as AlunoLivroBookIdRouteImport } from './routes/aluno.livro.$bookId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoRoute = AlunoRouteImport.update({
+  id: '/aluno',
+  path: '/aluno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessorRoute = ProfessorRouteImport.update({
+  id: '/professor',
+  path: '/professor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResponsavelRoute = ResponsavelRouteImport.update({
+  id: '/responsavel',
+  path: '/responsavel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoIndexRoute = AlunoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AlunoRoute,
+} as any)
+const AlunoProgressoRoute = AlunoProgressoRouteImport.update({
+  id: '/progresso',
+  path: '/progresso',
+  getParentRoute: () => AlunoRoute,
+} as any)
+const AlunoLicaoLessonIdRoute = AlunoLicaoLessonIdRouteImport.update({
+  id: '/licao/$lessonId',
+  path: '/licao/$lessonId',
+  getParentRoute: () => AlunoRoute,
+} as any)
+const AlunoLivroBookIdRoute = AlunoLivroBookIdRouteImport.update({
+  id: '/livro/$bookId',
+  path: '/livro/$bookId',
+  getParentRoute: () => AlunoRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/aluno': typeof AlunoRouteWithChildren
+  '/professor': typeof ProfessorRoute
+  '/responsavel': typeof ResponsavelRoute
+  '/aluno/progresso': typeof AlunoProgressoRoute
+  '/aluno/': typeof AlunoIndexRoute
+  '/aluno/licao/$lessonId': typeof AlunoLicaoLessonIdRoute
+  '/aluno/livro/$bookId': typeof AlunoLivroBookIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/professor': typeof ProfessorRoute
+  '/responsavel': typeof ResponsavelRoute
+  '/aluno/progresso': typeof AlunoProgressoRoute
+  '/aluno': typeof AlunoIndexRoute
+  '/aluno/licao/$lessonId': typeof AlunoLicaoLessonIdRoute
+  '/aluno/livro/$bookId': typeof AlunoLivroBookIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/aluno': typeof AlunoRouteWithChildren
+  '/professor': typeof ProfessorRoute
+  '/responsavel': typeof ResponsavelRoute
+  '/aluno/progresso': typeof AlunoProgressoRoute
+  '/aluno/': typeof AlunoIndexRoute
+  '/aluno/licao/$lessonId': typeof AlunoLicaoLessonIdRoute
+  '/aluno/livro/$bookId': typeof AlunoLivroBookIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/aluno'
+    | '/professor'
+    | '/responsavel'
+    | '/aluno/progresso'
+    | '/aluno/'
+    | '/aluno/licao/$lessonId'
+    | '/aluno/livro/$bookId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/professor'
+    | '/responsavel'
+    | '/aluno/progresso'
+    | '/aluno'
+    | '/aluno/licao/$lessonId'
+    | '/aluno/livro/$bookId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/aluno'
+    | '/professor'
+    | '/responsavel'
+    | '/aluno/progresso'
+    | '/aluno/'
+    | '/aluno/licao/$lessonId'
+    | '/aluno/livro/$bookId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AlunoRoute: typeof AlunoRouteWithChildren
+  ProfessorRoute: typeof ProfessorRoute
+  ResponsavelRoute: typeof ResponsavelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +150,87 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno': {
+      id: '/aluno'
+      path: '/aluno'
+      fullPath: '/aluno'
+      preLoaderRoute: typeof AlunoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professor': {
+      id: '/professor'
+      path: '/professor'
+      fullPath: '/professor'
+      preLoaderRoute: typeof ProfessorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/responsavel': {
+      id: '/responsavel'
+      path: '/responsavel'
+      fullPath: '/responsavel'
+      preLoaderRoute: typeof ResponsavelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/': {
+      id: '/aluno/'
+      path: '/'
+      fullPath: '/aluno/'
+      preLoaderRoute: typeof AlunoIndexRouteImport
+      parentRoute: typeof AlunoRoute
+    }
+    '/aluno/progresso': {
+      id: '/aluno/progresso'
+      path: '/progresso'
+      fullPath: '/aluno/progresso'
+      preLoaderRoute: typeof AlunoProgressoRouteImport
+      parentRoute: typeof AlunoRoute
+    }
+    '/aluno/licao/$lessonId': {
+      id: '/aluno/licao/$lessonId'
+      path: '/licao/$lessonId'
+      fullPath: '/aluno/licao/$lessonId'
+      preLoaderRoute: typeof AlunoLicaoLessonIdRouteImport
+      parentRoute: typeof AlunoRoute
+    }
+    '/aluno/livro/$bookId': {
+      id: '/aluno/livro/$bookId'
+      path: '/livro/$bookId'
+      fullPath: '/aluno/livro/$bookId'
+      preLoaderRoute: typeof AlunoLivroBookIdRouteImport
+      parentRoute: typeof AlunoRoute
+    }
   }
 }
 
+interface AlunoRouteChildren {
+  AlunoProgressoRoute: typeof AlunoProgressoRoute
+  AlunoIndexRoute: typeof AlunoIndexRoute
+  AlunoLicaoLessonIdRoute: typeof AlunoLicaoLessonIdRoute
+  AlunoLivroBookIdRoute: typeof AlunoLivroBookIdRoute
+}
+
+const AlunoRouteChildren: AlunoRouteChildren = {
+  AlunoProgressoRoute: AlunoProgressoRoute,
+  AlunoIndexRoute: AlunoIndexRoute,
+  AlunoLicaoLessonIdRoute: AlunoLicaoLessonIdRoute,
+  AlunoLivroBookIdRoute: AlunoLivroBookIdRoute,
+}
+
+const AlunoRouteWithChildren = AlunoRoute._addFileChildren(AlunoRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AlunoRoute: AlunoRouteWithChildren,
+  ProfessorRoute: ProfessorRoute,
+  ResponsavelRoute: ResponsavelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

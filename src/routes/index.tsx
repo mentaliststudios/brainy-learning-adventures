@@ -1,23 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
+import { ArrowRight, Eye, EyeOff, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Logo, BrainMark } from '@/components/brainy/brand';
+import { HOME } from '@/components/brainy/session';
+import { pageHead } from '@/components/brainy/shell';
+import { Button } from '@/components/ui/button';
+import { login, demoLogin } from '@/lib/brainy/services';
+import type { Role } from '@/lib/brainy/types';
+export const Route=createFileRoute('/')({head:()=>pageHead('Welcome'),component:Index});
+function Index(){const [role,setRole]=useState<Role|null>(null);const [username,setUsername]=useState('');const [password,setPassword]=useState('');const [visible,setVisible]=useState(false);const [error,setError]=useState('');const navigate=useNavigate();const labels={student:'Aluno',parent:'Responsável',teacher:'Professor',admin:'Administrador'};const demo=(r:Role)=>{demoLogin(r);void navigate({to:HOME[r]})};return <main className="bg-hero min-h-screen px-5 py-8"><div className="mx-auto flex max-w-6xl items-center justify-between"><Logo/><span className="hidden text-sm font-bold text-muted-foreground sm:block">Colégio Teresa de Calcutá</span><span className="rounded-full bg-card px-3 py-2 text-xs font-bold text-primary">English starts here ✨</span></div><div className="mx-auto grid max-w-5xl items-center gap-10 py-12 md:grid-cols-2 md:py-20"><div className="text-center md:text-left"><div className="mb-4 inline-flex items-center gap-2 rounded-full bg-sunny/25 px-4 py-2 text-sm font-bold"><Sparkles className="h-4 w-4"/> Pequenas descobertas. Grandes conquistas.</div><h1 className="font-display text-6xl font-extrabold md:text-7xl"><span className="text-primary">Hello,</span><br/>little explorer!</h1><p className="mt-5 max-w-md text-lg text-muted-foreground">Um mundo de inglês para descobrir,<br className="hidden md:block"/> brincar e crescer. Vamos juntos?</p><div className="mt-8 flex items-center justify-center gap-6 md:justify-start"><motion.div animate={{y:[0,-8,0]}} transition={{duration:4,repeat:Infinity}}><BrainMark className="h-28 w-28"/></motion.div><div className="text-left"><p className="font-display text-xl font-bold">Your next adventure<br/>starts with Brainy!</p><div className="mt-2 text-xl">🌈 ⭐ 🎒</div></div></div></div><div>{!role?<><h2 className="mb-5 text-center font-display text-2xl font-bold">Quem vai explorar hoje?</h2><div className="grid gap-4"><Button variant="outline" onClick={()=>setRole('student')} className="h-32 justify-between border-2 bg-card px-7 shadow-soft"><span className="flex items-center gap-5"><span className="grid h-20 w-20 place-items-center rounded-2xl bg-teal/15 text-5xl">🧒</span><span className="text-left"><span className="block font-display text-2xl font-bold">Sou aluno</span><span className="text-sm text-muted-foreground">Let's learn and play!</span></span></span><ArrowRight className="text-primary"/></Button><Button variant="outline" onClick={()=>setRole('parent')} className="h-32 justify-between border-2 bg-card px-7 shadow-soft"><span className="flex items-center gap-5"><span className="grid h-20 w-20 place-items-center rounded-2xl bg-sunny/20 text-5xl">👪</span><span className="text-left"><span className="block font-display text-2xl font-bold">Sou responsável</span><span className="text-sm text-muted-foreground">Acompanhe cada conquista</span></span></span><ArrowRight className="text-primary"/></Button></div><div className="mt-7 text-center"><p className="text-xs font-bold uppercase text-muted-foreground">Acesso da equipe</p><Button variant="link" onClick={()=>setRole('teacher')}>Professor</Button><span className="text-border">•</span><Button variant="link" onClick={()=>setRole('admin')}>Administrador</Button></div></>:<div className="rounded-3xl border bg-card p-7 shadow-soft"><Button variant="ghost" onClick={()=>{setRole(null);setError('')}}>← Voltar</Button><h2 className="my-4 font-display text-3xl font-bold">Olá, {labels[role]}!</h2><form onSubmit={e=>{e.preventDefault();const s=login(role,username,password);if(s)void navigate({to:HOME[role]});else setError('Confira seu usuário e sua senha.')}} className="space-y-4"><label className="block text-sm font-bold">Usuário<input className="mt-2 h-14 w-full rounded-xl border bg-background px-4" value={username} onChange={e=>setUsername(e.target.value)} required autoComplete="username"/></label><label className="block text-sm font-bold">Senha<div className="relative mt-2"><input className="h-14 w-full rounded-xl border bg-background px-4 pr-16" type={visible?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} required autoComplete="current-password"/><Button type="button" variant="ghost" className="absolute right-0 top-0" aria-label="Mostrar senha" onClick={()=>setVisible(!visible)}>{visible?<EyeOff/>:<Eye/>}</Button></div></label>{error&&<p className="text-sm text-destructive">{error}</p>}<Button className="w-full" size="lg">Entrar <ArrowRight/></Button></form><div className="my-5 border-t"/><Button variant="secondary" className="w-full" onClick={()=>demo(role)}>Explorar como {labels[role]} demo ✨</Button></div>}</div></div><footer className="mx-auto max-w-5xl border-t pt-6 text-center text-sm text-muted-foreground">Aprender no seu ritmo. Crescer em dois idiomas. <span className="font-bold text-primary">That's Brainy.</span></footer></main>}
