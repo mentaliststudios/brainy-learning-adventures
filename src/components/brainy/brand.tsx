@@ -52,7 +52,7 @@ export function ProgressRing({ value, size = 96, stroke = 10, className, color =
   const circumference = 2 * Math.PI * radius;
   return (
     <div className={cn("relative inline-grid place-items-center", className)} style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90"><circle cx={size / 2} cy={size / 2} r={radius} strokeWidth={stroke} className="fill-none stroke-muted" /><circle cx={size / 2} cy={size / 2} r={radius} strokeWidth={stroke} strokeLinecap="round" className={cn("fill-none transition-all duration-700", color)} strokeDasharray={circumference} strokeDashoffset={circumference - (circumference * Math.min(100, value)) / 100} /></svg>
+      <svg width={size} height={size} className="-rotate-90"><circle cx={size / 2} cy={size / 2} r={radius} strokeWidth={stroke} className="fill-none stroke-muted" /><circle cx={size / 2} cy={size / 2} r={radius} strokeWidth={stroke} strokeLinecap="round" className={cn("fill-none transition-all duration-700", color)} strokeDasharray={circumference} strokeDashoffset={circumference - (circumference * Math.max(0, Math.min(100, value))) / 100} /></svg>
       <span className="absolute inset-0 grid place-items-center text-center">{children ?? <span className="font-display text-xl font-extrabold">{value}%</span>}</span>
     </div>
   );
