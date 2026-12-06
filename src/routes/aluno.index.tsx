@@ -1,23 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Flame, Lock, Star } from "lucide-react";
-import { BookCover, BOOK_STYLE, ProgressRing, StatCard } from "@/components/brainy/brand";
+import { ArrowRight, Award, BookOpen, Check, Flame, LockKeyhole, Sparkles, Star, Target, UserRound } from "lucide-react";
+import { motion } from "framer-motion";
+import { BookCover, BOOK_STYLE, StatCard } from "@/components/brainy/brand";
 import { useSession } from "@/components/brainy/session";
 import { StudentHeader, pageHead } from "@/components/brainy/shell";
 import { Button } from "@/components/ui/button";
-import {
-  activeBooks,
-  bookLessons,
-  bookPercent,
-  currentBook,
-  isBookUnlocked,
-  nextLesson,
-  streak,
-  totalStars,
-} from "@/lib/brainy/progress";
+import { activeBooks, bookLessons, bookPercent, currentBook, isBookUnlocked, nextLesson, streak, totalStars } from "@/lib/brainy/progress";
 import { progressOf } from "@/lib/brainy/store";
 
 export const Route = createFileRoute("/aluno/")({
-  head: () => pageHead("My books"),
+  head: () => pageHead("Área do aluno"),
   component: Home,
 });
 
@@ -30,170 +22,155 @@ function Home() {
   const next = book ? nextLesson(state.lessons, book.id, progress) : undefined;
   const lessons = book ? bookLessons(state.lessons, book.id) : [];
   const completedCount = lessons.filter((lesson) => progress.completed[lesson.id]).length;
+  const percentage = book ? bookPercent(state.lessons, book.id, progress) : 0;
 
   return (
     <>
       <StudentHeader />
-      <main className="mx-auto max-w-6xl px-4 py-7 pb-24 sm:px-5 sm:py-8">
-        <div className="mb-7 flex items-center gap-4">
-          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-sunny/20 text-4xl">
-            {student.avatar}
-          </span>
-          <div>
-            <p className="text-sm font-bold text-muted-foreground">Ready for a new adventure?</p>
-            <h1 className="font-display text-3xl font-extrabold sm:text-4xl">
-              Hello, {student.name.split(" ")[0]}! 👋
-            </h1>
+      <main className="student-home mx-auto max-w-6xl px-4 py-7 pb-28 sm:px-6 sm:py-9">
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-8 flex flex-wrap items-center justify-between gap-5"
+        >
+          <div className="flex items-center gap-4">
+            <div className="student-avatar grid h-14 w-14 place-items-center rounded-2xl sm:h-16 sm:w-16">
+              <UserRound className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.8} />
+            </div>
+            <div>
+              <p className="mb-1 text-sm font-semibold text-muted-foreground">Sua próxima descoberta começa aqui</p>
+              <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Olá, {student.name.split(" ")[0]}!
+              </h1>
+            </div>
           </div>
-        </div>
+          <div className="flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-bold text-foreground shadow-sm">
+            <Sparkles className="h-4 w-4 text-primary" />
+            Aprender pode ser uma aventura
+          </div>
+        </motion.section>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <section>
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_290px]">
+          <section className="min-w-0">
             {book ? (
-              <div
-                className={`relative grid gap-5 overflow-hidden rounded-3xl p-5 sm:p-6 md:grid-cols-[160px_1fr] ${BOOK_STYLE[book.color].soft}`}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className={`student-feature relative overflow-hidden rounded-[2rem] p-5 sm:p-7 ${BOOK_STYLE[book.color].soft}`}
               >
-                <BookCover book={book} className="mx-auto w-36 sm:w-40" />
-                <div className="flex flex-col justify-center">
-                  <span className="mb-2 text-sm font-extrabold uppercase text-teal">
-                    Your adventure
-                  </span>
-                  <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-                    {book.title}
-                  </h2>
-                  <p className="mt-2 text-muted-foreground">
-                    {next ? `Next up: ${next.title}` : "Book complete! You did it! 🎉"}
-                  </p>
-
-                  <div className="my-5 flex items-center gap-4">
-                    <ProgressRing
-                      value={bookPercent(state.lessons, book.id, progress)}
-                      size={64}
-                      stroke={7}
-                      color={BOOK_STYLE[book.color].stroke}
-                    />
-                    <span className="text-sm font-bold">
-                      {completedCount} / {lessons.length} lessons
-                    </span>
+                <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/35 blur-2xl" />
+                <div className="relative grid items-center gap-6 md:grid-cols-[180px_minmax(0,1fr)]">
+                  <div className="mx-auto w-36 sm:w-44">
+                    <BookCover book={book} className="w-full shadow-xl" />
                   </div>
-
-                  <div className="flex flex-wrap gap-3">
-                    {next ? (
-                      <Button asChild size="lg">
-                        <Link to="/aluno/licao/$lessonId" params={{ lessonId: next.id }}>
-                          Continue lesson <ArrowRight />
-                        </Link>
+                  <div className="min-w-0">
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-foreground/70">
+                      <Award className="h-4 w-4 text-primary" />
+                      Seu livro atual
+                    </div>
+                    <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{book.title}</h2>
+                    <p className="mt-2 max-w-lg text-sm leading-relaxed text-foreground/70 sm:text-base">
+                      {next ? `Mais um passo e você vai descobrir algo novo: ${next.title}.` : "Você concluiu este livro. Que conquista incrível!"}
+                    </p>
+                    <div className="my-5 flex items-center gap-3">
+                      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/70">
+                        <motion.div initial={{ width: 0 }} animate={{ width: `${percentage}%` }} transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }} className="h-full rounded-full bg-foreground/75" />
+                      </div>
+                      <span className="min-w-12 text-right text-sm font-extrabold tabular-nums">{percentage}%</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Button asChild size="lg" className="student-primary-button min-h-12 rounded-xl px-5">
+                        {next ? (
+                          <Link to="/aluno/licao/$lessonId" params={{ lessonId: next.id }}>
+                            Continuar aprendendo <ArrowRight className="ml-1 h-4 w-4" />
+                          </Link>
+                        ) : (
+                          <Link to="/aluno/livro/$bookId" params={{ bookId: book.id }}>
+                            Revisar livro <BookOpen className="ml-1 h-4 w-4" />
+                          </Link>
+                        )}
                       </Button>
-                    ) : (
-                      <Button asChild size="lg">
-                        <Link to="/aluno/livro/$bookId" params={{ bookId: book.id }}>
-                          Review this book <BookOpen />
-                        </Link>
-                      </Button>
-                    )}
-                    <Button asChild variant="outline" size="lg">
-                      <Link to="/aluno/livro/$bookId" params={{ bookId: book.id }}>
-                        View book
-                      </Link>
-                    </Button>
+                      <span className="text-xs font-bold text-foreground/65">{completedCount} de {lessons.length} lições concluídas</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ) : (
-              <div className="rounded-3xl border bg-card p-8 text-center shadow-soft">
+              <div className="rounded-[2rem] border bg-card p-9 text-center shadow-sm">
                 <BookOpen className="mx-auto h-12 w-12 text-primary" />
-                <h2 className="mt-4 font-display text-2xl font-extrabold">
-                  Your adventure is getting ready!
-                </h2>
-                <p className="mt-2 text-muted-foreground">
-                  Your teacher will let you know when your first book is available.
-                </p>
+                <h2 className="mt-4 font-display text-2xl font-extrabold">Sua aventura está sendo preparada</h2>
+                <p className="mt-2 text-muted-foreground">Em breve seu professor vai liberar o primeiro livro.</p>
               </div>
             )}
 
-            <h2 className="mb-4 mt-8 font-display text-2xl font-extrabold">My books 📚</h2>
+            <div className="mb-4 mt-9 flex items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">Explore no seu ritmo</p>
+                <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Minha biblioteca</h2>
+              </div>
+              <span className="pb-1 text-sm font-semibold text-muted-foreground">{activeBooks(state.books).length} livros</span>
+            </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {activeBooks(state.books).map((item) => {
-                const unlocked = isBookUnlocked(
-                  state.books,
-                  state.lessons,
-                  student.startBookId,
-                  progress,
-                  item.id,
-                );
+              {activeBooks(state.books).map((item, index) => {
+                const unlocked = isBookUnlocked(state.books, state.lessons, student.startBookId, progress, item.id);
+                const percent = bookPercent(state.lessons, item.id, progress);
                 return (
-                  <div key={item.id}>
-                    <Button
-                      variant="ghost"
-                      asChild
-                      disabled={!unlocked}
-                      className="h-auto w-full p-0"
-                    >
+                  <motion.article
+                    key={item.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.08 + index * 0.05 }}
+                    className="student-book-item min-w-0"
+                  >
+                    <Button variant="ghost" asChild disabled={!unlocked} className="h-auto w-full rounded-2xl p-0">
                       {unlocked ? (
-                        <Link
-                          to="/aluno/livro/$bookId"
-                          params={{ bookId: item.id }}
-                          aria-label={`Open ${item.title}`}
-                          className="block"
-                        >
+                        <Link to="/aluno/livro/$bookId" params={{ bookId: item.id }} aria-label={`Abrir ${item.title}`} className="block">
                           <BookCover book={item} className="w-full" />
                         </Link>
                       ) : (
-                        <div>
-                          <BookCover book={item} locked className="w-full" />
-                        </div>
+                        <span><BookCover book={item} locked className="w-full" /></span>
                       )}
                     </Button>
-                    <div className="mt-3 flex items-center justify-between gap-2 text-sm font-bold">
-                      <span>{item.title}</span>
+                    <div className="mt-3 flex items-start justify-between gap-2">
+                      <span className="text-sm font-extrabold leading-snug">{item.title}</span>
                       {unlocked ? (
-                        <span className={BOOK_STYLE[item.color].text}>
-                          {bookPercent(state.lessons, item.id, progress)}%
-                        </span>
+                        <span className={`shrink-0 text-xs font-extrabold ${BOOK_STYLE[item.color].text}`}>{percent}%</span>
                       ) : (
-                        <Lock className="h-4 w-4 shrink-0" aria-label="Locked" />
+                        <LockKeyhole className="h-4 w-4 shrink-0 text-muted-foreground" aria-label="Bloqueado" />
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {unlocked ? "Keep exploring!" : "Finish the previous book"}
-                    </p>
-                  </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                      <div className={`h-full rounded-full ${unlocked ? BOOK_STYLE[item.color].bg : "bg-muted-foreground/30"}`} style={{ width: `${unlocked ? percent : 0}%` }} />
+                    </div>
+                    <p className="mt-2 text-xs text-muted-foreground">{unlocked ? "Continue sua jornada" : "Conclua o livro anterior"}</p>
+                  </motion.article>
                 );
               })}
             </div>
           </section>
 
-          <aside className="space-y-4">
-            <StatCard
-              icon={<Flame className="text-coral" />}
-              value={`${streak(progress)} days`}
-              label="My streak"
-              tone="bg-coral/15"
-            />
-            <StatCard
-              icon={<Star className="text-sunny" />}
-              value={totalStars(progress)}
-              label="My stars"
-              tone="bg-sunny/20"
-            />
-            <div className="rounded-2xl bg-sunny/15 p-5">
-              <p className="text-4xl" aria-hidden="true">
-                {next ? "🎯" : "🏆"}
+          <aside className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <StatCard icon={<Flame className="h-5 w-5 text-coral" />} value={`${streak(progress)} dias`} label="Sua sequência de estudos" tone="bg-coral/10" />
+            <StatCard icon={<Star className="h-5 w-5 text-amber-500" />} value={totalStars(progress)} label="Estrelas conquistadas" tone="bg-amber-100" />
+            <div className="student-goal-card rounded-3xl border bg-card p-5 sm:col-span-2 lg:col-span-1">
+              <div className="flex items-center justify-between">
+                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Target className="h-5 w-5" /></div>
+                <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">Próxima meta</span>
+              </div>
+              <h3 className="mt-4 font-display text-xl font-extrabold">{next ? "Mais uma lição!" : "Livro concluído!"}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {next ? `Conclua “${next.title}” e avance mais um passo na sua jornada.` : "Você chegou ao final deste livro. Continue explorando!"}
               </p>
-              <h3 className="mt-3 font-display text-xl font-extrabold">
-                {next ? "Next goal" : "Amazing work!"}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {next
-                  ? `Complete “${next.title}” and discover something new.`
-                  : "You finished every lesson in this book. Keep celebrating!"}
-              </p>
-              <Button variant="link" asChild className="mt-2 px-0">
-                <Link to="/aluno/progresso">
-                  My achievements <ArrowRight />
-                </Link>
+              <Button variant="link" asChild className="mt-3 h-auto px-0 font-extrabold text-primary">
+                <Link to="/aluno/progresso">Ver minhas conquistas <ArrowRight className="ml-1 h-4 w-4" /></Link>
               </Button>
             </div>
+            <Link to="/aluno/progresso" className="student-progress-link flex items-center justify-between rounded-2xl border bg-card p-4 text-sm font-bold shadow-sm transition-colors hover:border-primary/40 sm:col-span-2 lg:col-span-1">
+              <span className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-success/10 text-success"><Check className="h-4 w-4" /></span>Meu progresso e conquistas</span>
+              <ArrowRight className="h-4 w-4 text-muted-foreground" />
+            </Link>
           </aside>
         </div>
       </main>

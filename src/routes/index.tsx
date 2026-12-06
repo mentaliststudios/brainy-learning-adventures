@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Sparkles, GraduationCap, UsersRound } from "lucide-react";
 import { motion } from "framer-motion";
 import { BrainMark, Logo } from "@/components/brainy/brand";
 import { HOME } from "@/components/brainy/session";
@@ -63,7 +63,7 @@ function Index() {
           Colégio Teresa de Calcutá
         </span>
         <span className="rounded-full bg-card px-3 py-2 text-xs font-bold text-primary">
-          English starts here ✨
+          English starts here
         </span>
       </header>
 
@@ -96,7 +96,7 @@ function Index() {
                 starts with Brainy!
               </p>
               <div className="mt-2 text-xl" aria-hidden="true">
-                🌈 ⭐ 🎒
+                <span className="flex items-center gap-2 text-primary"><Sparkles className="h-5 w-5" /><span className="text-sm font-bold">Learn · Play · Grow</span></span>
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@ function Index() {
                 >
                   <span className="flex items-center gap-4 sm:gap-5">
                     <span className="grid h-16 w-16 place-items-center rounded-2xl bg-teal/15 text-4xl sm:h-20 sm:w-20 sm:text-5xl">
-                      🧒
+                      <GraduationCap className="h-9 w-9 text-teal" strokeWidth={1.7} />
                     </span>
                     <span className="text-left">
                       <span className="block font-display text-xl font-bold sm:text-2xl">
@@ -137,7 +137,7 @@ function Index() {
                 >
                   <span className="flex items-center gap-4 sm:gap-5">
                     <span className="grid h-16 w-16 place-items-center rounded-2xl bg-sunny/20 text-4xl sm:h-20 sm:w-20 sm:text-5xl">
-                      👪
+                      <UsersRound className="h-9 w-9 text-amber-600" strokeWidth={1.7} />
                     </span>
                     <span className="text-left">
                       <span className="block font-display text-xl font-bold sm:text-2xl">

@@ -56,7 +56,7 @@ export function AudioStage({ stage, paused, review, onDone, onPlay }: StageProps
   useEffect(() => { if (p.plays) onPlay(); }, [p.plays, onPlay]);
   return (
     <div className="flex flex-col items-center gap-8 text-center">
-      <span className="text-6xl sm:text-7xl">🎧</span>
+      <Volume2 className="h-14 w-14 text-primary" strokeWidth={1.5} />
       <p className="max-w-2xl font-display text-3xl font-bold leading-snug md:text-4xl">{stage.text}</p>
       <Waveform active={p.state === "playing"} />
       <PlayControls state={p.state} toggle={p.toggle} replay={p.replay} />
@@ -79,7 +79,7 @@ export function FlashcardsStage({ stage, paused, review, onDone, onPlay }: Stage
   };
   return (
     <div className="flex flex-col items-center gap-6">
-      <p className="text-lg font-bold text-muted-foreground">Tap each card and listen 👂 ({heard.size}/{items.length})</p>
+      <p className="text-lg font-bold text-muted-foreground">Toque em cada cartão e escute ({heard.size}/{items.length})</p>
       <div className="grid w-full max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
         {items.map((it, i) => (
           <motion.button key={i} whileTap={{ scale: 0.95 }} onClick={() => play(i, it.word)} className={cn("relative flex aspect-square flex-col items-center justify-center gap-3 rounded-3xl border-4 bg-card p-4 shadow-soft transition", heard.has(i) ? "border-success" : "border-transparent", speaking === i && "border-primary")}>
@@ -102,13 +102,13 @@ export function MatchStage({ stage, review, onDone, onMistake }: StageProps) {
   const [shake, setShake] = useState<number | null>(null);
   useEffect(() => { if (review || (items.length > 0 && matched.size === items.length)) onDone(); }, [matched, items.length, review, onDone]);
   const pick = (i: number) => {
-    if (sel === null) { toast("Primeiro toque numa palavra 👆"); return; }
+    if (sel === null) { toast("Primeiro, toque em uma palavra"); return; }
     if (sel === i) { setMatched((m) => new Set(m).add(i)); speak(items[i]?.word ?? ""); setSel(null); }
-    else { onMistake(); setShake(i); setTimeout(() => setShake(null), 500); toast("Try again! 💪", { description: `Dica: escute a palavra "${items[sel]?.word}" e procure de novo.` }); }
+    else { onMistake(); setShake(i); setTimeout(() => setShake(null), 500); toast("Tente novamente", { description: `Dica: escute a palavra "${items[sel]?.word}" e procure de novo.` }); }
   };
   return (
     <div className="flex w-full max-w-4xl flex-col items-center gap-6">
-      <p className="text-lg font-bold text-muted-foreground">Match the word with the picture 🔗</p>
+      <p className="text-lg font-bold text-muted-foreground">Ligue a palavra à imagem</p>
       <div className="grid w-full grid-cols-2 gap-3 sm:gap-6">
         <div className="flex flex-col gap-3">
           {items.map((it, i) => (
@@ -223,7 +223,7 @@ export function SpeakingStage({ stage, paused, review, onDone, onPlay, onRecordi
         <div className="max-w-md rounded-2xl bg-secondary p-4 text-sm">
           <p className="font-bold">Não conseguimos acessar o microfone.</p>
           <p className="text-muted-foreground">Permita o microfone no navegador, ou repita a frase em voz alta com o professor e toque abaixo.</p>
-          <button onClick={() => { setUrl(null); onDone(); toast.success("Great job! 🎉"); }} className="mt-3 rounded-xl bg-primary px-4 py-2 font-bold text-primary-foreground">Eu falei em voz alta</button>
+          <button onClick={() => { setUrl(null); onDone(); toast.success("Muito bem!"); }} className="mt-3 rounded-xl bg-primary px-4 py-2 font-bold text-primary-foreground">Eu falei em voz alta</button>
         </div>
       )}
     </div>
@@ -296,7 +296,7 @@ export function VideoStage({ stage, paused, review, onDone, onPlay }: StageProps
             <motion.span key={i} className="text-6xl md:text-7xl" animate={story.state === "playing" ? { y: [0, -18, 0], rotate: [0, i % 2 ? 8 : -8, 0] } : {}} transition={{ repeat: Infinity, duration: 1.2, delay: i * 0.25 }}>{s.emoji}</motion.span>
           ))}
         </div>
-        <span className="absolute left-4 top-4 rounded-full bg-card/80 px-3 py-1 text-sm font-bold">📺 Story time</span>
+        <span className="absolute left-4 top-4 rounded-full bg-card/80 px-3 py-1 text-sm font-bold">Hora da história</span>
       </div>
       <div className="space-y-1 text-center">
         {sentences.map((t, i) => <p key={i} className="font-display text-2xl font-bold">{t}</p>)}
@@ -315,7 +315,7 @@ export function QuizStage({ stage, review, onDone, onMistake }: StageProps) {
   const q = qs[qi];
   useEffect(() => { if (review || qs.length === 0) onDone(); }, [review, qs.length, onDone]);
   useEffect(() => { if (q) speak(q.prompt); }, [q]);
-  if (!q) return <div className="text-center"><span className="text-7xl">🎉</span><p className="mt-4 font-display text-3xl font-extrabold">All done!</p></div>;
+  if (!q) return <div className="text-center"><span className="text-7xl"></span><p className="mt-4 font-display text-3xl font-extrabold">All done!</p></div>;
   const choose = (i: number) => {
     if (right) return;
     if (i === q.answer) {
@@ -334,17 +334,17 @@ export function QuizStage({ stage, review, onDone, onMistake }: StageProps) {
           </motion.button>
         ))}
       </div>
-      <AnimatePresence>{hint && <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl bg-sunny/25 px-5 py-3 font-bold">💡 {q.hint}</motion.p>}</AnimatePresence>
+      <AnimatePresence>{hint && <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl bg-sunny/25 px-5 py-3 font-bold">Dica: {q.hint}</motion.p>}</AnimatePresence>
     </div>
   );
 }
 
 export const STAGE_COMPONENTS = { audio: AudioStage, flashcards: FlashcardsStage, match: MatchStage, speaking: SpeakingStage, quiz: QuizStage, video: VideoStage } as const;
 export const STAGE_META: Record<Stage["type"], { label: string; emoji: string; locked: string }> = {
-  audio: { label: "Áudio", emoji: "🎧", locked: "Escute até o final!" },
-  flashcards: { label: "Flashcards", emoji: "🃏", locked: "Toque e escute todas as cartas!" },
-  match: { label: "Ligar", emoji: "🔗", locked: "Ligue todas as palavras!" },
-  speaking: { label: "Fala", emoji: "🎤", locked: "Escute e grave a sua voz!" },
-  quiz: { label: "Quiz", emoji: "❓", locked: "Responda todas as perguntas!" },
-  video: { label: "Vídeo", emoji: "📺", locked: "Assista até o final!" },
+  audio: { label: "Áudio", emoji: "A", locked: "Escute até o final!" },
+  flashcards: { label: "Flashcards", emoji: "F", locked: "Toque e escute todas as cartas!" },
+  match: { label: "Ligar", emoji: "L", locked: "Ligue todas as palavras!" },
+  speaking: { label: "Fala", emoji: "V", locked: "Escute e grave a sua voz!" },
+  quiz: { label: "Quiz", emoji: "Q", locked: "Responda todas as perguntas!" },
+  video: { label: "Vídeo", emoji: "H", locked: "Assista até o final!" },
 };
