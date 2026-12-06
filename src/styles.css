@@ -209,3 +209,16 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
   .student-header nav { gap: 0; }
   .student-header nav button { min-width: 42px; }
 }
+
+/* Refined access experience: transparent brand mark, warm editorial palette and responsive login surfaces. */
+.login-page { background: radial-gradient(ellipse at 10% 10%, #ffe5df 0, transparent 38%), radial-gradient(ellipse at 90% 18%, #e5f3f1 0, transparent 35%), linear-gradient(135deg, #fff8f2 0%, #f4f7fb 55%, #fff0ed 100%); }
+.login-orb { position: absolute; z-index: -1; border-radius: 9999px; pointer-events: none; filter: blur(1px); }
+.login-orb-one { width: 25rem; height: 25rem; top: 18%; right: -10rem; background: radial-gradient(circle, rgb(255 190 176 / 38%), rgb(255 190 176 / 0%) 70%); }
+.login-orb-two { width: 22rem; height: 22rem; bottom: 3%; left: -10rem; background: radial-gradient(circle, rgb(153 211 204 / 30%), rgb(153 211 204 / 0%) 70%); }
+.login-card { box-shadow: 0 28px 80px -38px rgb(42 49 68 / 28%), 0 2px 8px rgb(42 49 68 / 4%); }
+.login-role-button { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease; }
+.login-role-button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgb(55 65 81 / 28%); }
+.login-submit { transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease; }
+.login-submit:active { transform: translateY(1px); box-shadow: 0 3px 8px rgb(159 63 61 / 18%); }
+@media (max-width: 767px) { .login-page { min-height: 100svh; } }
+@media (prefers-reduced-motion: reduce) { .login-role-button, .login-submit { transition: none; } .login-role-button:hover { transform: none; } }
