@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import { ClientOnly } from "@tanstack/react-router";
 import { Toaster } from "sonner";
-import { DemoBar } from "@/components/brainy/demo-bar";
 import { LoadingScreen } from "@/components/brainy/brand";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -79,7 +78,6 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Each content route sets its own page title and description.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -93,11 +91,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/brainy-mark.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -125,8 +120,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <ClientOnly fallback={<LoadingScreen />}><Outlet /><DemoBar /><Toaster richColors /></ClientOnly> breaks all child routes. */}
-      <ClientOnly fallback={<LoadingScreen />}><Outlet /><DemoBar /><Toaster richColors /></ClientOnly>
+      <ClientOnly fallback={<LoadingScreen />}>
+        <Outlet />
+        <Toaster richColors />
+      </ClientOnly>
     </QueryClientProvider>
   );
 }

@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff, Sparkles, GraduationCap, UsersRound } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Sparkles, GraduationCap, UsersRound, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
-import { BrainMark, Logo } from "@/components/brainy/brand";
+import { Logo } from "@/components/brainy/brand";
 import { HOME } from "@/components/brainy/session";
 import { pageHead } from "@/components/brainy/shell";
 import { Button } from "@/components/ui/button";
-import { demoLogin, login } from "@/lib/brainy/services";
+import { login } from "@/lib/brainy/services";
 import type { Role } from "@/lib/brainy/types";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("Início"),
+  head: () => pageHead("Acesso"),
   component: Index,
 });
 
@@ -37,11 +37,6 @@ function Index() {
     setError("");
   }
 
-  function enterDemo(selectedRole: Role) {
-    demoLogin(selectedRole);
-    void navigate({ to: HOME[selectedRole] });
-  }
-
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (role === null) return;
@@ -52,203 +47,191 @@ function Index() {
       return;
     }
 
-    setError("Não encontramos esse acesso. Confira os dados ou entre direto na demonstração.");
+    setError("Usuário ou senha incorretos. Confira seus dados e tente novamente.");
   }
 
   return (
-    <main className="bg-hero min-h-screen px-4 py-6 sm:px-5 sm:py-8">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-        <Logo />
-        <span className="hidden text-sm font-bold text-muted-foreground sm:block">
-          Colégio Teresa de Calcutá
-        </span>
-        <span className="rounded-full bg-card px-3 py-2 text-xs font-bold text-primary">
-          English starts here
+    <main className="login-page relative isolate flex min-h-screen flex-col overflow-hidden px-4 py-5 sm:px-6 sm:py-7">
+      <div aria-hidden="true" className="login-orb login-orb-one" />
+      <div aria-hidden="true" className="login-orb login-orb-two" />
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+        <Logo size="md" />
+        <span className="hidden rounded-full border border-white/60 bg-white/55 px-4 py-2 text-xs font-extrabold tracking-wide text-slate-600 shadow-sm backdrop-blur sm:inline-flex">
+          ENGLISH · PLAY · DISCOVER
         </span>
       </header>
 
-      <div className="mx-auto grid max-w-5xl items-center gap-8 py-10 md:grid-cols-2 md:gap-12 md:py-16">
-        <section className="text-center md:text-left">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-sunny/25 px-4 py-2 text-sm font-bold">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-9 py-8 md:grid-cols-[1.05fr_0.95fr] md:gap-14 md:py-12">
+        <section className="mx-auto w-full max-w-xl text-center md:mx-0 md:text-left">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/65 px-4 py-2 text-sm font-extrabold text-[#A84D52] shadow-sm backdrop-blur">
             <Sparkles className="h-4 w-4" />
             Pequenas descobertas. Grandes conquistas.
           </div>
-          <h1 className="font-display text-5xl font-extrabold leading-[1.05] sm:text-6xl md:text-7xl">
-            <span className="text-primary">Hello,</span>
+          <h1 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-slate-800 sm:text-6xl lg:text-7xl">
+            O inglês abre
             <br />
-            little explorer!
+            <span className="text-[#E66B68]">um mundo</span> de
+            <br />
+            possibilidades.
           </h1>
-          <p className="mx-auto mt-5 max-w-md text-lg text-muted-foreground md:mx-0">
-            Um mundo de inglês para descobrir, brincar e crescer. Vamos juntos?
+          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg md:mx-0">
+            Um espaço para aprender, brincar e crescer em dois idiomas — respeitando o ritmo e as conquistas de cada criança.
           </p>
 
-          <div className="mt-8 flex items-center justify-center gap-5 md:justify-start">
+          <div className="mt-8 flex items-center justify-center gap-4 md:justify-start">
             <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
+              animate={{ y: [0, -7, 0], rotate: [0, 1.5, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="rounded-[2rem] border border-white/70 bg-white/60 p-3 shadow-xl shadow-rose-900/5 backdrop-blur"
             >
-              <BrainMark className="h-24 w-24 sm:h-28 sm:w-28" />
+              <Logo size="lg" />
             </motion.div>
-            <div className="text-left">
-              <p className="font-display text-xl font-bold">
-                Your next adventure
-                <br />
-                starts with Brainy!
-              </p>
-              <div className="mt-2 text-xl" aria-hidden="true">
-                <span className="flex items-center gap-2 text-primary"><Sparkles className="h-5 w-5" /><span className="text-sm font-bold">Learn · Play · Grow</span></span>
-              </div>
+            <div className="hidden text-left sm:block">
+              <p className="font-display text-xl font-extrabold text-slate-800">Learn · Play · Grow</p>
+              <p className="mt-1 text-sm font-semibold text-slate-500">Your next adventure starts here.</p>
             </div>
           </div>
         </section>
 
-        <section aria-label="Acesso à plataforma" className="w-full">
-          {role === null ? (
-            <>
-              <h2 className="mb-5 text-center font-display text-2xl font-bold">
-                Quem vai explorar hoje?
-              </h2>
-              <div className="grid gap-3 sm:gap-4">
-                <Button
-                  variant="outline"
-                  onClick={() => chooseRole("student")}
-                  className="h-28 justify-between border-2 bg-card px-5 shadow-soft sm:h-32 sm:px-7"
-                >
-                  <span className="flex items-center gap-4 sm:gap-5">
-                    <span className="grid h-16 w-16 place-items-center rounded-2xl bg-teal/15 text-4xl sm:h-20 sm:w-20 sm:text-5xl">
-                      <GraduationCap className="h-9 w-9 text-teal" strokeWidth={1.7} />
-                    </span>
-                    <span className="text-left">
-                      <span className="block font-display text-xl font-bold sm:text-2xl">
-                        Sou aluno
-                      </span>
-                      <span className="text-sm text-muted-foreground">
-                        Let's learn and play!
-                      </span>
-                    </span>
+        <section aria-label="Acesso à plataforma" className="mx-auto w-full max-w-md">
+          <div className="login-card rounded-[2rem] border border-white/80 bg-white/90 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-8">
+            {role === null ? (
+              <>
+                <div className="mb-6 text-center">
+                  <span className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-[#FFF0EC] text-[#D96562]">
+                    <Sparkles className="h-6 w-6" />
                   </span>
-                  <ArrowRight className="shrink-0 text-primary" />
-                </Button>
-
-                <Button
-                  variant="outline"
-                  onClick={() => chooseRole("parent")}
-                  className="h-28 justify-between border-2 bg-card px-5 shadow-soft sm:h-32 sm:px-7"
-                >
-                  <span className="flex items-center gap-4 sm:gap-5">
-                    <span className="grid h-16 w-16 place-items-center rounded-2xl bg-sunny/20 text-4xl sm:h-20 sm:w-20 sm:text-5xl">
-                      <UsersRound className="h-9 w-9 text-amber-600" strokeWidth={1.7} />
-                    </span>
-                    <span className="text-left">
-                      <span className="block font-display text-xl font-bold sm:text-2xl">
-                        Sou responsável
+                  <h2 className="font-display text-2xl font-extrabold text-slate-800 sm:text-3xl">Vamos começar?</h2>
+                  <p className="mt-2 text-sm text-slate-500">Escolha seu perfil para acessar a Brainy.</p>
+                </div>
+                <div className="grid gap-3">
+                  <Button
+                    variant="outline"
+                    onClick={() => chooseRole("student")}
+                    className="login-role-button h-auto min-h-[88px] justify-between rounded-2xl border-slate-200 bg-white px-4 py-4 text-slate-800 shadow-sm hover:border-[#E98A82] hover:bg-[#FFF8F6] sm:px-5"
+                  >
+                    <span className="flex items-center gap-4">
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#E8F6F4] text-[#2F9188]">
+                        <GraduationCap className="h-8 w-8" strokeWidth={1.8} />
                       </span>
-                      <span className="text-sm text-muted-foreground">
-                        Acompanhe cada conquista
+                      <span className="text-left">
+                        <span className="block font-display text-lg font-extrabold">Sou aluno</span>
+                        <span className="mt-0.5 block text-xs font-semibold text-slate-500">Let's learn and play!</span>
                       </span>
                     </span>
-                  </span>
-                  <ArrowRight className="shrink-0 text-primary" />
-                </Button>
-              </div>
+                    <ArrowRight className="h-5 w-5 text-[#D96562]" />
+                  </Button>
 
-              <div className="mt-7 text-center">
-                <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                  Acesso da equipe
-                </p>
-                <Button variant="link" onClick={() => chooseRole("teacher")}>
-                  Professor
-                </Button>
-                <span className="text-border" aria-hidden="true">
-                  •
-                </span>
-                <Button variant="link" onClick={() => chooseRole("admin")}>
-                  Administrador
-                </Button>
-              </div>
-            </>
-          ) : (
-            <div className="rounded-3xl border bg-card p-5 shadow-soft sm:p-7">
-              <Button variant="ghost" onClick={() => chooseRole(null)}>
-                ← Voltar
-              </Button>
-              <h2 className="my-4 font-display text-3xl font-bold">
-                Olá, {ROLE_LABELS[role]}!
-              </h2>
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <label htmlFor="username" className="block text-sm font-bold">
-                  Usuário
-                  <input
-                    id="username"
-                    name="username"
-                    className="mt-2 h-14 w-full rounded-xl border bg-background px-4"
-                    value={username}
-                    onChange={(event) => setUsername(event.target.value)}
-                    required
-                    autoComplete="username"
-                  />
-                </label>
-
-                <div>
-                  <label htmlFor="password" className="block text-sm font-bold">
-                    Senha
-                  </label>
-                  <div className="relative mt-2">
-                    <input
-                      id="password"
-                      name="password"
-                      className="h-14 w-full rounded-xl border bg-background px-4 pr-16"
-                      type={visible ? "text" : "password"}
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                      required
-                      autoComplete="current-password"
-                    />
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      className="absolute right-1 top-1 h-12 w-12"
-                      aria-label={visible ? "Ocultar senha" : "Mostrar senha"}
-                      aria-pressed={visible}
-                      onClick={() => setVisible((current) => !current)}
-                    >
-                      {visible ? <EyeOff /> : <Eye />}
-                    </Button>
-                  </div>
+                  <Button
+                    variant="outline"
+                    onClick={() => chooseRole("parent")}
+                    className="login-role-button h-auto min-h-[88px] justify-between rounded-2xl border-slate-200 bg-white px-4 py-4 text-slate-800 shadow-sm hover:border-[#E6B85C] hover:bg-[#FFFCF4] sm:px-5"
+                  >
+                    <span className="flex items-center gap-4">
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#FFF5DF] text-[#B88425]">
+                        <UsersRound className="h-7 w-7" strokeWidth={1.8} />
+                      </span>
+                      <span className="text-left">
+                        <span className="block font-display text-lg font-extrabold">Sou responsável</span>
+                        <span className="mt-0.5 block text-xs font-semibold text-slate-500">Acompanhe cada conquista</span>
+                      </span>
+                    </span>
+                    <ArrowRight className="h-5 w-5 text-[#D96562]" />
+                  </Button>
                 </div>
 
-                {error && (
-                  <p className="text-sm text-destructive" role="alert" aria-live="polite">
-                    {error}
-                  </p>
-                )}
-
-                <Button className="w-full" size="lg" type="submit">
-                  Entrar <ArrowRight />
+                <div className="my-6 flex items-center gap-3">
+                  <span className="h-px flex-1 bg-slate-200" />
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Acesso da equipe</span>
+                  <span className="h-px flex-1 bg-slate-200" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Button variant="outline" onClick={() => chooseRole("teacher")} className="h-12 rounded-xl border-slate-200 bg-slate-50 font-bold text-slate-700 hover:bg-white">
+                    Professor
+                  </Button>
+                  <Button variant="outline" onClick={() => chooseRole("admin")} className="h-12 rounded-xl border-slate-200 bg-slate-50 font-bold text-slate-700 hover:bg-white">
+                    Administrador
+                  </Button>
+                </div>
+                <p className="mt-5 text-center text-xs leading-relaxed text-slate-400">
+                  <ShieldCheck className="mr-1 inline h-3.5 w-3.5" /> Acesso protegido por usuário e senha.
+                </p>
+              </>
+            ) : (
+              <>
+                <Button variant="ghost" onClick={() => chooseRole(null)} className="-ml-2 mb-3 h-9 rounded-lg px-3 text-slate-500 hover:bg-slate-100">
+                  ← Voltar aos perfis
                 </Button>
-              </form>
+                <div className="mb-6">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D96562]">Acesso Brainy</p>
+                  <h2 className="mt-1 font-display text-3xl font-extrabold text-slate-800">Olá, {ROLE_LABELS[role]}!</h2>
+                  <p className="mt-2 text-sm text-slate-500">Digite seu usuário e sua senha para continuar.</p>
+                </div>
 
-              <div className="my-5 border-t" />
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <label htmlFor="username" className="block text-sm font-bold text-slate-700">
+                    Usuário
+                    <input
+                      id="username"
+                      name="username"
+                      className="login-input mt-2 h-14 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-base text-slate-800 outline-none transition focus:border-[#E27A73] focus:bg-white focus:ring-4 focus:ring-[#E27A73]/10"
+                      value={username}
+                      onChange={(event) => setUsername(event.target.value)}
+                      required
+                      autoComplete="username"
+                      autoCapitalize="none"
+                      autoFocus
+                    />
+                  </label>
 
-              <Button
-                variant="secondary"
-                className="w-full"
-                onClick={() => enterDemo(role)}
-              >
-                Entrar direto na demonstração
-              </Button>
-              <p className="mt-2 text-center text-xs text-muted-foreground">
-                Usa um perfil fictício e não precisa de senha.
-              </p>
-            </div>
-          )}
+                  <div>
+                    <label htmlFor="password" className="block text-sm font-bold text-slate-700">
+                      Senha
+                    </label>
+                    <div className="relative mt-2">
+                      <input
+                        id="password"
+                        name="password"
+                        className="login-input h-14 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-14 text-base text-slate-800 outline-none transition focus:border-[#E27A73] focus:bg-white focus:ring-4 focus:ring-[#E27A73]/10"
+                        type={visible ? "text" : "password"}
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        required
+                        autoComplete="current-password"
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        className="absolute right-1 top-1 h-12 w-12 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                        aria-label={visible ? "Ocultar senha" : "Mostrar senha"}
+                        aria-pressed={visible}
+                        onClick={() => setVisible((current) => !current)}
+                      >
+                        {visible ? <EyeOff /> : <Eye />}
+                      </Button>
+                    </div>
+                  </div>
+
+                  {error && (
+                    <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert" aria-live="polite">
+                      {error}
+                    </p>
+                  )}
+
+                  <Button className="login-submit h-14 w-full rounded-xl bg-[#E36E69] text-base font-extrabold text-white shadow-lg shadow-rose-900/15 hover:bg-[#D65E5A]" size="lg" type="submit">
+                    Entrar na Brainy <ArrowRight className="ml-1 h-5 w-5" />
+                  </Button>
+                </form>
+                <p className="mt-5 text-center text-xs text-slate-400">Seus dados de acesso são fornecidos pela equipe da escola.</p>
+              </>
+            )}
+          </div>
         </section>
       </div>
 
-      <footer className="mx-auto max-w-5xl border-t pt-6 text-center text-sm text-muted-foreground">
-        Aprender no seu ritmo. Crescer em dois idiomas.{" "}
-        <span className="font-bold text-primary">That's Brainy.</span>
+      <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/60 pt-5 text-xs font-semibold text-slate-500">
+        <span>Aprender no seu ritmo. Crescer em dois idiomas.</span>
+        <span className="font-extrabold tracking-wide text-[#D96562]">THAT'S BRAINY.</span>
       </footer>
     </main>
   );
