@@ -1,6 +1,5 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {ArrowRight,Check,Lock,Pause,Star,X} from 'lucide-react';
-import { motion } from 'framer-motion';
 import { motion } from "framer-motion";
 import {Button} from "@/components/ui/button";
 import {STAGE_COMPONENTS,STAGE_META} from './stages';
