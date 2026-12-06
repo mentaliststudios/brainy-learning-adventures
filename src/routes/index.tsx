@@ -190,9 +190,11 @@ function Index() {
                   />
                 </label>
 
-                <label htmlFor="password" className="block text-sm font-bold">
-                  Senha
-                  <span className="relative mt-2 block">
+                <div>
+                  <label htmlFor="password" className="block text-sm font-bold">
+                    Senha
+                  </label>
+                  <div className="relative mt-2">
                     <input
                       id="password"
                       name="password"
@@ -213,8 +215,8 @@ function Index() {
                     >
                       {visible ? <EyeOff /> : <Eye />}
                     </Button>
-                  </span>
-                </label>
+                  </div>
+                </div>
 
                 {error && (
                   <p className="text-sm text-destructive" role="alert" aria-live="polite">
