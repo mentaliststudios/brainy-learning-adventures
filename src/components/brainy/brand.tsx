@@ -1,4 +1,3 @@
-import logo from "@/assets/brainy-logo.jpg.asset.json";
 import { cn } from "@/lib/utils";
 import type { Book, BookColor } from "@/lib/brainy/types";
 import { BookOpen, Lock } from "lucide-react";
@@ -10,7 +9,7 @@ export function Wordmark({ className }: { className?: string }) {
 }
 
 export function BrainMark({ className }: { className?: string }) {
-  return <span className={cn("inline-block overflow-hidden rounded-full bg-card", className)}><img src={logo.url} alt="" className="h-full w-full scale-[1.35] object-cover object-[70%_32%]" /></span>;
+  return <span className={cn("inline-block shrink-0", className)}><img src="/brainy-mark.svg" alt="" className="h-full w-full object-contain" /></span>;
 }
 
 export function Logo({ className, size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
