@@ -135,29 +135,71 @@ export function SpeakingStage({ stage, paused, review, onDone, onPlay, onRecordi
   const [rec, setRec] = useState<MediaRecorder | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [noMic, setNoMic] = useState(false);
+  const completeRecording = useRef(false);
+  const mounted = useRef(true);
   const heard = model.state === "ended" || model.plays > 1;
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
   useEffect(() => { if (model.plays) onPlay(); }, [model.plays, onPlay]);
   useEffect(() => { if (review) onDone(); }, [review, onDone]);
-  useEffect(() => { if (paused && rec?.state === "recording") rec.stop(); }, [paused, rec]);
+
+  useEffect(() => {
+    if (paused && rec?.state === "recording") {
+      completeRecording.current = false;
+      rec.stop();
+    }
+  }, [paused, rec]);
+
+  useEffect(() => () => {
+    if (rec?.state === "recording") {
+      completeRecording.current = false;
+      rec.stop();
+    }
+  }, [rec]);
+
+  const stopRecording = () => {
+    if (!rec || rec.state !== "recording") return;
+    completeRecording.current = true;
+    rec.stop();
+  };
+
   const start = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const r = new MediaRecorder(stream);
+      const recorder = new MediaRecorder(stream);
       const chunks: Blob[] = [];
-      r.ondataavailable = (e) => chunks.push(e.data);
-      r.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunks, { type: r.mimeType });
-        const u = URL.createObjectURL(blob);
-        setUrl(u); setRec(null);
-        void new Audio(u).play();
-        const fr = new FileReader();
-        fr.onload = () => { if (typeof fr.result === "string") onRecording?.(fr.result); };
-        fr.readAsDataURL(blob);
+      completeRecording.current = false;
+      recorder.ondataavailable = (event) => chunks.push(event.data);
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop());
+        if (!mounted.current) return;
+        setRec(null);
+
+        if (!completeRecording.current) return;
+
+        const blob = new Blob(chunks, { type: recorder.mimeType });
+        const recordingUrl = URL.createObjectURL(blob);
+        setUrl(recordingUrl);
+        void new Audio(recordingUrl).play();
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (mounted.current && typeof reader.result === "string") onRecording?.(reader.result);
+        };
+        reader.readAsDataURL(blob);
         onDone();
       };
-      r.start(); setRec(r);
-    } catch { setNoMic(true); }
+      recorder.start();
+      setRec(recorder);
+    } catch {
+      setNoMic(true);
+    }
   };
   return (
     <div className="flex flex-col items-center gap-7 text-center">
@@ -168,7 +210,7 @@ export function SpeakingStage({ stage, paused, review, onDone, onPlay, onRecordi
           <span className="text-sm font-bold text-muted-foreground">1. Listen</span>
         </div>
         <div className="flex flex-col items-center gap-2">
-          <motion.button disabled={!heard} onClick={() => (rec ? rec.stop() : void start())} animate={rec ? { scale: [1, 1.08, 1] } : {}} transition={{ repeat: Infinity, duration: 1 }} className={cn("tap grid h-24 w-24 place-items-center rounded-full text-primary-foreground shadow-soft transition disabled:opacity-40", rec ? "bg-destructive" : "bg-grape")} aria-label={rec ? "Stop recording" : "Tap to record"}>
+          <motion.button disabled={!heard} onClick={() => (rec ? stopRecording() : void start())} animate={rec ? { scale: [1, 1.08, 1] } : {}} transition={{ repeat: Infinity, duration: 1 }} className={cn("tap grid h-24 w-24 place-items-center rounded-full text-primary-foreground shadow-soft transition disabled:opacity-40", rec ? "bg-destructive" : "bg-grape")} aria-label={rec ? "Stop recording" : "Tap to record"}>
             {rec ? <Square className="h-9 w-9" /> : <Mic className="h-10 w-10" />}
           </motion.button>
           <span className="text-sm font-bold text-muted-foreground">{rec ? "Recording… tap to stop" : "2. Tap to record"}</span>
@@ -195,11 +237,38 @@ export function VideoStage({ stage, paused, review, onDone, onPlay }: StageProps
   const story = usePlayer(stage.text ?? "", undefined, onDone);
   useEffect(() => { if (review) onDone(); }, [review, onDone]);
   useEffect(() => { if (story.plays) onPlay(); }, [story.plays, onPlay]);
-  useEffect(() => { if (paused) { story.stop(); ref.current?.pause(); if (vState === "playing") setVState("paused"); } }, [paused]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!paused) return;
+    story.stop();
+    ref.current?.pause();
+    setVState((current) => (current === "playing" ? "paused" : current));
+  }, [paused, story.stop]);
+
   const scenes = stage.items ?? [];
   if (stage.mediaUrl) {
-    const v = ref.current;
-    const toggle = () => { if (!v) return; if (vState === "playing") { v.pause(); setVState("paused"); } else { if (vState === "ended") { v.currentTime = 0; maxT.current = 0; } void v.play(); setVState("playing"); onPlay(); } };
+    const toggle = () => {
+      const video = ref.current;
+      if (!video) return;
+
+      if (vState === "playing") {
+        video.pause();
+        setVState("paused");
+        return;
+      }
+
+      if (vState === "ended") {
+        video.currentTime = 0;
+        maxT.current = 0;
+      }
+
+      void video.play().then(() => {
+        setVState("playing");
+        onPlay();
+      }).catch(() => {
+        setVState("idle");
+        toast.error("Não foi possível reproduzir este vídeo. Tente novamente.");
+      });
+    };
     return (
       <div className="flex w-full max-w-3xl flex-col items-center gap-5">
         <video ref={ref} src={stage.mediaUrl} playsInline disablePictureInPicture controls={false} className="aspect-video w-full rounded-3xl bg-foreground shadow-soft"
