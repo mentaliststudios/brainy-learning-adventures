@@ -15,12 +15,12 @@ export function DemoBar() {
   const { session } = useSession();
   const navigate = useNavigate();
   return (
-    <div className="fixed bottom-3 left-3 z-50 print:hidden">
+    <div className="demo-bar-position fixed left-3 z-50 max-w-[calc(100vw-1.5rem)] print:hidden">
       {open ? (
-        <div className="flex flex-wrap items-center gap-1 rounded-2xl border bg-card/95 p-2 shadow-soft backdrop-blur">
+        <div className="flex max-h-[70vh] max-w-full flex-wrap items-center gap-1 overflow-y-auto overscroll-contain rounded-2xl border bg-card/95 p-2 shadow-soft backdrop-blur">
           <span className="px-2 text-xs font-bold text-muted-foreground">Modo demonstração</span>
           {ROLES.map(([r, label, e]) => (
-            <button key={r} onClick={() => { demoLogin(r); void navigate({ to: HOME[r] }); }} className={cn("rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-accent", session?.role === r && "bg-primary text-primary-foreground hover:bg-primary")}>
+            <button key={r} onClick={() => { demoLogin(r); void navigate({ to: HOME[r] }); }} className={cn("min-h-11 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-accent", session?.role === r && "bg-primary text-primary-foreground hover:bg-primary")}>
               {e} {label}
             </button>
           ))}
@@ -29,7 +29,7 @@ export function DemoBar() {
           <button aria-label="Fechar modo demonstração" onClick={() => setOpen(false)} className="rounded-xl p-2 hover:bg-accent"><X className="h-4 w-4" /></button>
         </div>
       ) : (
-        <button onClick={() => setOpen(true)} className="flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-bold text-background shadow-soft">
+        <button onClick={() => setOpen(true)} aria-expanded={open} className="flex max-w-full items-center gap-2 whitespace-normal rounded-full bg-foreground px-4 py-2 text-left text-xs font-bold text-background shadow-soft">
           <Presentation className="h-4 w-4" /> Modo demonstração
         </button>
       )}
