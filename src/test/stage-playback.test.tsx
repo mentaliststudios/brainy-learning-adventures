@@ -58,4 +58,24 @@ describe("VideoStage playback", () => {
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(onPlay).toHaveBeenCalledTimes(1));
   });
-});
+
+  it("pauses the video when the stage is unmounted", () => {
+    const pause = vi
+      .spyOn(HTMLMediaElement.prototype, "pause")
+      .mockImplementation(() => {});
+    const { unmount } = render(
+      <VideoStage
+        stage={stage}
+        paused={false}
+        review={false}
+        onDone={vi.fn()}
+        onMistake={vi.fn()}
+        onPlay={onPlay}
+      />,
+    );
+
+    unmount();
+
+    expect(pause).toHaveBeenCalledTimes(1);
+  });
+ });
