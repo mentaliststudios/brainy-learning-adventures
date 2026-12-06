@@ -25,15 +25,10 @@ export function StudentHeader() {
               <span className="hidden sm:inline">My progress</span>
             </Link>
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-11 w-11"
-            aria-label="Sair"
-            title="Sair"
-            onClick={logout}
-          >
-            <LogOut className="h-5 w-5" />
+          <Button variant="ghost" size="icon" className="h-11 w-11" asChild>
+            <Link to="/" aria-label="Sair" title="Sair" onClick={logout}>
+              <LogOut className="h-5 w-5" />
+            </Link>
           </Button>
         </nav>
       </div>
