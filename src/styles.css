@@ -222,3 +222,9 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
 .login-submit:active { transform: translateY(1px); box-shadow: 0 3px 8px rgb(159 63 61 / 18%); }
 @media (max-width: 767px) { .login-page { min-height: 100svh; } }
 @media (prefers-reduced-motion: reduce) { .login-role-button, .login-submit { transition: none; } .login-role-button:hover { transform: none; } }
+
+/* Professional, neutral access screen — product entry, not a promotional landing page. */
+.platform-login { background: radial-gradient(ellipse at 50% 0%, #fff0ec 0%, transparent 44%), #f4f6f9; }
+.platform-login-input { box-shadow: 0 1px 2px rgb(15 23 42 / 3%); }
+.platform-login-input:focus { box-shadow: 0 0 0 4px rgb(216 121 114 / 10%); }
+@media (max-width: 380px) { .platform-login { padding-left: 1rem; padding-right: 1rem; } }
