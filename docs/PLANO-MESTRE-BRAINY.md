@@ -85,7 +85,7 @@ Cada entrega será aberta em uma pull request separada. A próxima etapa só com
 | #10 | Área do professor | Aprimorar acompanhamento multinível e gerenciamento de turmas | Integrada |
 | #11 | Painel e relatórios administrativos | Consolidar indicadores, visão por turma e CSV | Integrada |
 | #12 | Responsividade e tablet | Ajustar experiência em tablet paisagem, celular e desktop | Integrada |
-| #13 | Roteiro e acabamento final | Documentar apresentação e corrigir estados de navegação | Em andamento |
+| #13 | Roteiro e acabamento final | Documentar apresentação e corrigir estados de navegação | Integrada |
 
 ## 6. Critérios gerais de pronto
 
@@ -107,3 +107,17 @@ Cada entrega será aberta em uma pull request separada. A próxima etapa só com
 - Infraestrutura escalável e implementação integral de requisitos de produção, segurança e conformidade.
 
 Esses temas poderão ser planejados em uma fase posterior, após a validação da demonstração.
+
+
+## 8. Status final da demonstração
+
+A fase de protótipo para apresentação está concluída e integrada à branch `main`.
+
+- 13 entregas principais integradas por pull request.
+- ESLint, testes automatizados e build de produção executados com sucesso no GitHub Actions após a integração final.
+- Acessos fictícios, alternância de perfis e restauração dos dados de exemplo documentados no README.
+- Roteiro de apresentação disponível em `docs/ROTEIRO-DEMO-BRAINY.md`.
+
+**Próxima validação recomendada:** percorrer o roteiro em um navegador real, em tablet paisagem e celular, conferindo som, microfone, navegação e legibilidade. A validação visual manual complementa os testes automatizados.
+
+A conclusão desta fase significa que a demonstração está preparada para apresentação guiada. Não significa que o produto esteja pronto para uso escolar em produção; os limites da fase continuam descritos na seção anterior.
