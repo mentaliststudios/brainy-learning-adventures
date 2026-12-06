@@ -151,3 +151,16 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@layer utilities {
+  .demo-bar-position {
+    bottom: 0.75rem;
+  }
+}
+
+@supports (bottom: env(safe-area-inset-bottom)) {
+  .demo-bar-position {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}

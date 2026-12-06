@@ -56,7 +56,7 @@ export function AudioStage({ stage, paused, review, onDone, onPlay }: StageProps
   useEffect(() => { if (p.plays) onPlay(); }, [p.plays, onPlay]);
   return (
     <div className="flex flex-col items-center gap-8 text-center">
-      <span className="text-7xl">🎧</span>
+      <span className="text-6xl sm:text-7xl">🎧</span>
       <p className="max-w-2xl font-display text-3xl font-bold leading-snug md:text-4xl">{stage.text}</p>
       <Waveform active={p.state === "playing"} />
       <PlayControls state={p.state} toggle={p.toggle} replay={p.replay} />
@@ -109,10 +109,10 @@ export function MatchStage({ stage, review, onDone, onMistake }: StageProps) {
   return (
     <div className="flex w-full max-w-4xl flex-col items-center gap-6">
       <p className="text-lg font-bold text-muted-foreground">Match the word with the picture 🔗</p>
-      <div className="grid w-full grid-cols-2 gap-6">
+      <div className="grid w-full grid-cols-2 gap-3 sm:gap-6">
         <div className="flex flex-col gap-3">
           {items.map((it, i) => (
-            <button key={i} disabled={matched.has(i)} onClick={() => { setSel(i); speak(it.word); }} className={cn("tap rounded-2xl border-4 bg-card px-4 py-4 font-display text-2xl font-extrabold shadow-soft transition", sel === i ? "border-primary bg-accent" : "border-transparent", matched.has(i) && "border-success bg-success/10 text-success")}>
+            <button key={i} disabled={matched.has(i)} onClick={() => { setSel(i); speak(it.word); }} className={cn("tap rounded-2xl border-4 bg-card px-3 py-4 font-display text-xl font-extrabold sm:px-4 sm:text-2xl shadow-soft transition", sel === i ? "border-primary bg-accent" : "border-transparent", matched.has(i) && "border-success bg-success/10 text-success")}>
               {it.word}
             </button>
           ))}
@@ -203,7 +203,7 @@ export function SpeakingStage({ stage, paused, review, onDone, onPlay, onRecordi
   };
   return (
     <div className="flex flex-col items-center gap-7 text-center">
-      <p className="max-w-2xl font-display text-3xl font-bold md:text-4xl">“{stage.text}”</p>
+      <p className="max-w-2xl font-display text-2xl font-bold sm:text-3xl md:text-4xl">“{stage.text}”</p>
       <div className="flex flex-wrap items-center justify-center gap-6">
         <div className="flex flex-col items-center gap-2">
           <PlayControls state={model.state} toggle={model.toggle} replay={model.replay} />
@@ -327,10 +327,10 @@ export function QuizStage({ stage, review, onDone, onMistake }: StageProps) {
     <div className="flex w-full max-w-4xl flex-col items-center gap-6">
       <p className="text-sm font-bold text-muted-foreground">Question {qi + 1} / {qs.length}</p>
       <button onClick={() => speak(q.prompt)} className="flex items-center gap-3 font-display text-3xl font-extrabold md:text-4xl"><Volume2 className="h-8 w-8 text-primary" />{q.prompt}</button>
-      <div className="grid w-full grid-cols-3 gap-4">
+      <div className="grid w-full grid-cols-3 gap-2 sm:gap-4">
         {q.options.map((o, i) => (
           <motion.button key={i} whileTap={{ scale: 0.95 }} animate={wrong === i ? { x: [0, -12, 12, -8, 8, 0] } : {}} onClick={() => choose(i)} className={cn("flex aspect-square flex-col items-center justify-center gap-2 rounded-3xl border-4 bg-card shadow-soft", right && i === q.answer ? "border-success bg-success/10" : "border-transparent", wrong === i && "border-destructive")} aria-label={o.word}>
-            <ItemArt item={o} className="text-7xl md:text-8xl" />
+            <ItemArt item={o} className="text-5xl sm:text-6xl md:text-8xl" />
           </motion.button>
         ))}
       </div>
